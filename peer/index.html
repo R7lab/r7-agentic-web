@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PQC-Radar Peer Agent — Open Agentic Web (pqc.r7ai.xyz)</title>
+    <meta name="description" content="Independent Open Agentic Web peer on pqc.r7ai.xyz providing live raw TLS 1.3 ML-KEM hybrid wire probes and leaf certificate agility verification.">
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="./style.css">
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero-badges">
+          <span class="badge badge-live">MVP Profile 0.3 · Cross-Origin Peer</span>
+          <span class="badge badge-origin">Origin: https://pqc.r7ai.xyz/agentic/</span>
+          <a class="badge badge-peer" href="https://r7ai.xyz/agentic/" target="_blank" rel="noopener">Caller: https://r7ai.xyz/agentic/ ↗</a>
+        </div>
+        <h1>PQC-Radar Peer Agent</h1>
+        <p class="hero-sub">
+          Independent post-quantum TLS 1.3 ML-KEM hybrid wire-probe peer hosted on <code>pqc.r7ai.xyz</code>.
+          Callable cross-origin by <code>r7ai.xyz/agentic/</code> and any Open Agentic Website via CORS-enabled
+          <code>agent-manifest.json</code>, <code>pqc_radar_peer.network.json</code>, and <code>action-bridge.html</code>.
+        </p>
+        <div class="hero-links">
+          <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+          <a href="./pqc_radar_peer.network.json" target="_blank" rel="noopener">pqc_radar_peer.network.json</a>
+          <a href="./links.json" target="_blank" rel="noopener">links.json</a>
+          <a href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge.html</a>
+          <a href="https://pqc.r7ai.xyz/api/probe?host=cloudflare.com" target="_blank" rel="noopener">/api/probe?host=cloudflare.com</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel" aria-labelledby="probe-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="probe-heading">Live TLS 1.3 ML-KEM Wire Probe Workbench</h2>
+            <p class="panel-sub">Zero API key required — sends real raw TLS 1.3 ClientHello probes for <code>X25519MLKEM768</code>, <code>SecP256r1MLKEM768</code>, <code>MLKEM768</code>, and <code>MLKEM1024</code>.</p>
+          </div>
+          <span class="cors-pill">Access-Control-Allow-Origin: * · OPTIONS 204</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Surface Verdict</span>
+            <strong id="pqc-kpi-verdict">Ready to probe</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Selected Group</span>
+            <strong id="pqc-kpi-group">Awaiting host</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Leaf Cert Agility</span>
+            <strong id="pqc-kpi-cert">Awaiting host</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Sealed Dossiers</span>
+            <strong id="pqc-kpi-dossiers">0 sealed</strong>
+          </div>
+        </div>
+
+        <div class="wb-controls">
+          <label class="host-label" for="pqc-host">
+            Public Hostname
+            <input id="pqc-host" type="text" value="cloudflare.com" placeholder="cloudflare.com">
+          </label>
+          <button id="pqc-probe" type="button" class="btn btn-primary">Probe Host Live</button>
+          <button id="pqc-compare" type="button" class="btn btn-secondary">Compare vs stellar.org</button>
+          <button id="pqc-seal" type="button" class="btn btn-warn">Seal SHA-256 Dossier</button>
+        </div>
+
+        <div id="pqc-output" class="wb-output" aria-live="polite">
+          <div class="wb-out-title">Live Wire Probe Output</div>
+          <pre>Click "Probe Host Live" to run a live TLS 1.3 ML-KEM hybrid probe against /api/probe?host=cloudflare.com.
+Or click "Seal SHA-256 Dossier" to test the irreversible-action confirmation dialog.</pre>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant-shell" aria-labelledby="assistant-heading">
+        <div class="assistant-intro">
+          <h2 id="assistant-heading">Interactive Peer Runtime (BYOK · Reference nsDeploy)</h2>
+          <p>
+            Run the published <code>pqc_radar_peer.network.json</code> graph in your browser. When loaded cross-origin by a caller site,
+            this peer inherits the caller's router and never receives the visitor's API key.
+          </p>
+          <p id="assistant-status" class="assistant-status" role="status">Connecting the peer runtime…</p>
+        </div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <span>PQC-Radar Peer Agent · pqc.r7ai.xyz · Pure Static HTTPS Hosting · MIT License (runtime Apache-2.0)</span>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "r7_trust_mesh"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

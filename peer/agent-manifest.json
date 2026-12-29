@@ -1,0 +1,87 @@
+{
+  "brand": "PQC-Radar Peer Agent",
+  "networks": [
+    {
+      "name": "pqc_radar_peer",
+      "front_man": "pqc_radar_agent",
+      "hocon": "./pqc_radar_peer.network.json",
+      "description": "Independent post-quantum TLS 1.3 ML-KEM hybrid wire-probe peer running on pqc.r7ai.xyz. Callable cross-origin by Open Agentic Websites after visitor consent.",
+      "tags": [
+        "agentified-website",
+        "post-quantum",
+        "tls",
+        "ml-kem",
+        "security-peer"
+      ],
+      "sample_queries": [
+        "Probe cloudflare.com for TLS 1.3 X25519MLKEM768 hybrid support and leaf cert agility.",
+        "Compare post-quantum readiness across cloudflare.com and stellar.org.",
+        "Export a SHA-256 PQC audit dossier for cloudflare.com."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://r7ai.xyz"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Callable by any browser runtime for public agent artifacts and read-only TLS probes; outbound peer linking restricted to https://r7ai.xyz after visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pqc_radar_peer",
+    "front_man": "pqc_radar_agent",
+    "available": false,
+    "reason": "Public HTTPS CORS probe API at https://pqc.r7ai.xyz/api/probe; static Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pqc_radar_peer",
+        "front_man": "pqc_radar_agent",
+        "aliases": [
+          "pqc_radar_peer",
+          "pqc_radar_agent"
+        ],
+        "url": "pqc_radar_peer"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "r7_trust_mesh",
+        "url": "https://r7ai.xyz/agentic/r7_trust_mesh"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "probe_tls_pqc",
+      "compare_pqc_hosts",
+      "export_pqc_dossier"
+    ]
+  }
+}

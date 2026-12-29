@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "pqc_radar_peer": {
+      "r7_trust_mesh": "https://r7ai.xyz/agentic/r7_trust_mesh"
+    }
+  }
+}
