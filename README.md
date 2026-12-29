@@ -2,6 +2,8 @@
 
 Two real, live HTTPS Open Agentic Web sites (MVP Profile 0.3) built for the **Open Agentic Web Challenge** (Devpost · Cognizant AI Lab + MIT NANDA + Mozilla + AWS).
 
+![R7 Agentic Trust Mesh — 5-second dual-origin flow demo](./assets/agentic-mesh-demo.gif)
+
 ## Live Sites
 
 | Role | Live URL | Network URL | Manifest |

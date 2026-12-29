@@ -233,3 +233,12 @@ Result: PASS. The files and the page meet the Stage 1 criteria. The check skippe
 - Existing services verified HTTP `200` with zero regressions: `/orbit/`, `/orbit/api/status`, `/orbit/mcp` (`POST tools/list`), `/flint/`, `/visionpsy/`, `/mcp` (`POST tools/list`).
 
 **Root `/agent-manifest.json` needed?** No. Both sites conform cleanly at subpath bases (`https://r7ai.xyz/agentic/` and `https://pqc.r7ai.xyz/agentic/`) with `<link rel="agent-manifest" href="./agent-manifest.json">` in each page `<head>`, avoiding any conflict with existing root routes.
+
+---
+
+## 3. Post-OG Meta Tag Re-Verification (2026-12-29)
+
+After adding `1200×630` OpenGraph/Twitter Card images (`og.png`) and `<link rel="canonical">` tags to both `primary/index.html` and `peer/index.html` (preserving `<link rel="agent-manifest" href="./agent-manifest.json">`), we re-ran the unmodified `conformance/check_site.mjs` validator against both deployed directories (`/var/www/r7ai-media/agentic/` and `/var/www/r7ai-media/pqc-agentic/`) with `--local-site --scripted-only --chrome /usr/bin/google-chrome`:
+
+- **Primary (`r7ai.xyz/agentic/`, `r7_trust_mesh`)**: Exit `0` · **`Result: PASS`** (`S1`, `M1–M5`, `L1`, `N1–N12`, `F1`, `R1`, `P1`, `P3–P6` all `PASS`; expected loopback `WARN` on `S2 site.https`).
+- **Peer (`pqc.r7ai.xyz/agentic/`, `pqc_radar_peer`)**: Exit `0` · **`Result: PASS`** (`S1`, `M1–M5`, `L1`, `N1–N12`, `F1`, `R1`, `P1`, `P3–P6` all `PASS`; expected loopback `WARN` on `S2 site.https`).
