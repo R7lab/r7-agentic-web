@@ -66,7 +66,8 @@ export class PqcData {
           ok: false,
           host,
           status: res.status,
-          reason: `pqc.r7ai.xyz/api/probe returned HTTP ${res.status} for ${host}.`,
+          outcome: "unconfirmed",
+          reason: `pqc.r7ai.xyz/api/probe returned HTTP ${res.status} for ${host}; remote probe outcome is unconfirmed.`,
         };
       }
       const data = await res.json();
@@ -132,24 +133,38 @@ export class PqcData {
       .join("");
   }
 
+  static canonicalize(value) {
+    if (value === null || typeof value !== "object") return value;
+    if (Array.isArray(value)) return value.map((item) => PqcData.canonicalize(item));
+    const sorted = {};
+    for (const key of Object.keys(value).sort()) {
+      sorted[key] = PqcData.canonicalize(value[key]);
+    }
+    return sorted;
+  }
+
   static async exportDossier({ host, label }) {
-    const cleanHost = PqcData.normalizeHost(host) || String(host || "unspecified").trim().slice(0, 253);
+    const cleanHost = PqcData.normalizeHost(host) || String(host || "unspecified").trim().slice(0, 140);
     const cleanLabel = String(label || "pqc-dossier").trim().slice(0, 120);
     const sealedAt = new Date().toISOString();
     const matched = PqcData.state.history.find((item) => item.host === cleanHost) || PqcData.state.lastProbe;
-    const payload = {
-      schema: "pqc-radar-dossier/v1",
-      origin: PqcData.ORIGIN,
-      sealedAt,
+    const payload = PqcData.canonicalize({
       host: cleanHost,
       label: cleanLabel,
+      origin: PqcData.ORIGIN,
       probe: matched || { note: "No cached live probe in this session yet." },
-    };
+      schema: "pqc-radar-dossier/v1",
+      sealedAt,
+    });
     const receiptHash = await PqcData.sha256Hex(JSON.stringify(payload));
     const dossier = {
       status: "succeeded",
       receiptHash,
       algorithm: "SHA-256",
+      canonicalization: "recursive-sorted-keys-compact-utf8-json",
+      signed: false,
+      anchoredOnChain: false,
+      integrityNote: "Unsigned local Web Crypto SHA-256 digest; not signed or anchored on-chain unless explicitly submitted externally.",
       sealedAt,
       host: cleanHost,
       label: cleanLabel,

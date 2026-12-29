@@ -186,6 +186,65 @@ main { padding: 24px 0 40px; }
 .trace-consent_ask .trace-badge { background: #b45309; }
 .trace-denied .trace-badge { background: #b91c1c; }
 .trace-sealed .trace-badge { background: #1d4ed8; }
+.trace-blocked .trace-badge, .trace-error .trace-badge, .trace-tamper_fail .trace-badge { background: #991b1b; }
+
+.mesh-node.node-guard rect { stroke: #f59e0b; fill: #291e09; }
+.btn-danger { background: #991b1b; color: #ffffff; border-color: #f87171; }
+
+/* Canonical Receipt Verifier & Tamper Lab */
+.receipt-lab {
+  margin-top: 16px;
+  background: #09101f;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+}
+.receipt-lab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.receipt-lab-head h3 { margin: 0 0 4px; font-size: 16px; color: #f8fafc; }
+.receipt-lab-head code { font-family: var(--mono); background: rgba(148, 163, 184, 0.16); padding: 1px 5px; border-radius: 4px; }
+.verify-badge {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #475569;
+  color: #cbd5e1;
+  background: #1e293b;
+}
+.verify-pass { border-color: #14b8a6; color: #5eead4; background: rgba(20, 184, 166, 0.16); }
+.verify-fail { border-color: #f87171; color: #fecaca; background: rgba(185, 28, 28, 0.25); }
+.receipt-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.receipt-textarea {
+  width: 100%;
+  background: #050a14;
+  color: #e2e8f0;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: 12px/1.45 var(--mono);
+  resize: vertical;
+}
+.verify-result {
+  margin-top: 10px;
+  font: 12px/1.45 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.55);
+  border-radius: 8px;
+  padding: 8px 10px;
+  border-left: 3px solid #475569;
+}
+.verify-result-pass { border-left-color: #14b8a6; color: #99f6e4; }
+.verify-result-fail { border-left-color: #f87171; color: #fecaca; }
 
 /* Reference nsDeploy Runtime Section (High-Contrast Light Card) */
 .assistant-shell {

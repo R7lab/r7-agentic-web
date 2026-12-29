@@ -31,7 +31,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Callable by any browser runtime for public agent artifacts and read-only TLS probes; outbound peer linking restricted to https://r7ai.xyz after visitor consent."
+    "note": "Closed policy matching the 1 allowed_peers entry: outbound peer linking is restricted to https://r7ai.xyz after explicit visitor consent. Public manifests and read-only TLS probes are CORS-accessible; private context (sly_data) is deny-by-default."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

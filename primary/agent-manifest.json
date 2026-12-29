@@ -15,10 +15,10 @@
         "multi-origin"
       ],
       "sample_queries": [
+        "Before I authorize a payment to stellar.org, inspect the vault spending safeguards, review VisionPsy impersonation benchmark evidence, ask pqc.r7ai.xyz to verify stellar.org's TLS posture, and seal a canonical SHA-256 receipt.",
         "Inspect the live Stellar AgentVault caps, ML-DSA-44 PQ guard, and adversarial suite score.",
-        "Ask the PQC-Radar peer on pqc.r7ai.xyz whether cloudflare.com negotiates TLS 1.3 ML-KEM.",
-        "Check VisionPsy case benchmarks for visual deception and homoglyph risk.",
-        "Seal a SHA-256 trust receipt for cloudflare.com combining vault status and PQC posture."
+        "Check VisionPsy benchmark evidence for visual deception and homoglyph risk (distinct from a live merchant scan).",
+        "Delegate a TLS 1.3 ML-KEM check for cloudflare.com to peer_delegator on pqc.r7ai.xyz."
       ]
     }
   ],
@@ -34,7 +34,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Contacts only the listed peer origin (https://pqc.r7ai.xyz) after explicit visitor consent. Private context (sly_data) is deny-by-default."
+    "note": "Closed policy matching the 2 allowed_peers entries: https://pqc.r7ai.xyz (cross-origin PQC-Radar peer, routed exclusively through peer_delegator after explicit visitor consent with outbound sly_data [probe_host] only) and https://r7ai.xyz (self origin serving the live /orbit/mcp server). Private context (sly_data) is deny-by-default."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

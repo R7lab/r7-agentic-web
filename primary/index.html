@@ -3,18 +3,18 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>R7 Agentic Trust Mesh — Open Agentic Web (r7ai.xyz)</title>
-    <meta name="description" content="Two-origin Open Agentic Web trust mesh linking a live Stellar Protocol 30 AgentVault MCP server, VisionPsy visual-deception benchmarks, and cross-origin PQC-Radar TLS 1.3 verification with explicit visitor consent.">
+    <title>R7 Agentic Trust Mesh — Pre-Payment Merchant Trust Check (r7ai.xyz)</title>
+    <meta name="description" content="Two-origin Open Agentic Web trust mesh (v1.1.0) featuring a consent-gated pre-payment merchant trust check: Stellar Protocol 30 AgentVault safeguards, VisionPsy benchmark evidence, delegated PQC-Radar TLS 1.3 verification, and browser-verifiable canonical SHA-256 receipts.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="R7 Agentic Trust Mesh — Dual-Origin Open Agentic Web">
-    <meta property="og:description" content="Browser-native multi-agent security &amp; payments mesh linking Stellar AgentVault MCP, VisionPsy forensics, and cross-origin PQC-Radar TLS 1.3 verification with explicit visitor consent.">
+    <meta property="og:description" content="Pre-payment merchant trust check across two live HTTPS origins: Stellar AgentVault MCP, VisionPsy benchmark evidence, privacy-minimized consent-gated PQC-Radar TLS 1.3 probes, and verifiable canonical SHA-256 receipts.">
     <meta property="og:url" content="https://r7ai.xyz/agentic/">
     <meta property="og:image" content="https://r7ai.xyz/agentic/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="R7 Agentic Trust Mesh — Dual-Origin Open Agentic Web">
-    <meta name="twitter:description" content="Two live HTTPS origins passing Stage 1 check_site.mjs: Stellar AgentVault MCP, VisionPsy 28-case forensics, consent-gated TLS 1.3 ML-KEM probes.">
+    <meta name="twitter:description" content="Two live HTTPS origins passing Stage 1 check_site.mjs + headless security E2E: delegated hostname-only peer probes, explicit consent, canonical SHA-256 receipt verifier &amp; tamper test.">
     <meta name="twitter:image" content="https://r7ai.xyz/agentic/og.png">
     <link rel="canonical" href="https://r7ai.xyz/agentic/">
     <link rel="agent-manifest" href="./agent-manifest.json">
@@ -25,15 +25,16 @@
     <header class="hero">
       <div class="container">
         <div class="hero-badges">
-          <span class="badge badge-live">MVP Profile 0.3 · Live 2-Origin Mesh</span>
+          <span class="badge badge-live">v1.1.0 · MVP Profile 0.3 · Live 2-Origin Mesh</span>
           <span class="badge badge-origin">Origin: https://r7ai.xyz/agentic/</span>
           <a class="badge badge-peer" href="https://pqc.r7ai.xyz/agentic/" target="_blank" rel="noopener">Peer: https://pqc.r7ai.xyz/agentic/ ↗</a>
         </div>
         <h1>R7 Agentic Trust Mesh</h1>
         <p class="hero-sub">
-          Browser-native multi-agent security &amp; payments coordinator. Queries a live Stellar Protocol 30 Testnet
-          <code>AgentVault</code> MCP server, inspects VisionPsy visual-deception benchmarks, and delegates post-quantum
-          TLS 1.3 ML-KEM probes across origins to <code>pqc.r7ai.xyz</code> — <strong>only after explicit visitor consent</strong>.
+          <strong>Pre-payment merchant trust check</strong> across two live HTTPS origins. Inspect Stellar Protocol 30 Testnet
+          <code>AgentVault</code> spending safeguards, review VisionPsy impersonation <em>benchmark evidence</em>, delegate a
+          hostname-only TLS 1.3 ML-KEM probe to <code>pqc.r7ai.xyz</code> exclusively through <code>peer_delegator</code>
+          after explicit consent, and verify a downloadable canonical SHA-256 receipt in your browser.
         </p>
         <div class="hero-links">
           <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
@@ -50,13 +51,13 @@
       <section class="panel mesh-panel" aria-labelledby="mesh-heading">
         <div class="panel-head">
           <div>
-            <h2 id="mesh-heading">Live Multi-Origin Trust Graph</h2>
-            <p class="panel-sub">Zero API key required — run real live probes below to light up each hop, test explicit consent, and seal a SHA-256 receipt.</p>
+            <h2 id="mesh-heading">Pre-Payment Merchant Trust Check</h2>
+            <p class="panel-sub">Zero API key required — run all 4 steps below. Peer requests route solely through <code>peer_delegator</code> with strict <code>{host}</code> minimization (&le;140 chars).</p>
           </div>
-          <span class="sly-pill">sly_data: deny-by-default (probe_host / receipt_hash only)</span>
+          <span class="sly-pill">sly_data outbound: [probe_host] only (deny-by-default)</span>
         </div>
 
-        <svg id="mesh-graph" viewBox="0 0 920 260" role="img" aria-label="R7 Agentic Trust Mesh topology graph">
+        <svg id="mesh-graph" viewBox="0 0 960 250" role="img" aria-label="R7 Agentic Trust Mesh topology graph routing peer calls strictly through peer_delegator">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
@@ -66,87 +67,119 @@
             </marker>
           </defs>
 
-          <line class="mesh-edge" data-edge="mcp" x1="250" y1="130" x2="380" y2="55" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="visionpsy" x1="250" y1="130" x2="380" y2="205" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="peer" x1="250" y1="130" x2="640" y2="130" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="local" x1="150" y1="168" x2="150" y2="215"></line>
-          <line class="mesh-edge" data-edge="seal" x1="150" y1="92" x2="150" y2="45"></line>
+          <line class="mesh-edge" data-edge="mcp" x1="230" y1="108" x2="345" y2="54" marker-end="url(#arrow)"></line>
+          <line class="mesh-edge" data-edge="visionpsy" x1="230" y1="142" x2="345" y2="196" marker-end="url(#arrow)"></line>
+          <line class="mesh-edge" data-edge="delegate" x1="230" y1="125" x2="545" y2="125" marker-end="url(#arrow)"></line>
+          <line class="mesh-edge" data-edge="peer" x1="705" y1="125" x2="755" y2="125" marker-end="url(#arrow)"></line>
+          <line class="mesh-edge" data-edge="local" x1="128" y1="162" x2="128" y2="210"></line>
+          <line class="mesh-edge" data-edge="seal" x1="128" y1="88" x2="128" y2="40"></line>
 
-          <text class="edge-label" x="304" y="80">same-origin MCP</text>
-          <text class="edge-label" x="304" y="186">same-origin JSON</text>
-          <text class="edge-label edge-consent" x="455" y="118">consent gate · CORS *</text>
+          <text class="edge-label" x="262" y="68">same-origin MCP</text>
+          <text class="edge-label" x="256" y="190">benchmark JSON</text>
+          <text class="edge-label" x="380" y="114">host only &le;140c</text>
+          <text class="edge-label edge-consent" x="710" y="106">consent</text>
 
           <g class="mesh-node node-primary" data-node="trust_coordinator">
-            <rect x="35" y="92" width="215" height="76" rx="14"></rect>
-            <text class="node-title" x="142" y="124">trust_coordinator</text>
-            <text class="node-sub" x="142" y="144">Front Agent · r7ai.xyz/agentic/</text>
-            <text class="node-tag" x="142" y="159">SHA-256 Receipt (confirm first)</text>
+            <rect x="26" y="88" width="204" height="74" rx="14"></rect>
+            <text class="node-title" x="128" y="118">trust_coordinator</text>
+            <text class="node-sub" x="128" y="137">No direct peer route</text>
+            <text class="node-tag" x="128" y="152">Unsigned SHA-256 Receipt</text>
           </g>
 
           <g class="mesh-node" data-node="stellar_vault_auditor">
-            <rect x="380" y="18" width="220" height="72" rx="14"></rect>
-            <text class="node-title" x="490" y="48">stellar_vault_auditor</text>
-            <text class="node-sub" x="490" y="68">/orbit/mcp · Protocol 30</text>
-            <text class="node-tag" x="490" y="82">ML-DSA-44 · 51/51 suite</text>
+            <rect x="345" y="18" width="192" height="68" rx="14"></rect>
+            <text class="node-title" x="441" y="45">stellar_vault_auditor</text>
+            <text class="node-sub" x="441" y="63">/orbit/mcp · Testnet Demo</text>
+            <text class="node-tag" x="441" y="77">Caps · ML-DSA-44 guard</text>
           </g>
 
           <g class="mesh-node" data-node="visionpsy_safety_agent">
-            <rect x="380" y="170" width="220" height="72" rx="14"></rect>
-            <text class="node-title" x="490" y="200">visionpsy_safety_agent</text>
-            <text class="node-sub" x="490" y="220">/visionpsy/data.json</text>
-            <text class="node-tag" x="490" y="234">28 cases · NCC forensics</text>
+            <rect x="345" y="164" width="192" height="68" rx="14"></rect>
+            <text class="node-title" x="441" y="191">visionpsy_safety_agent</text>
+            <text class="node-sub" x="441" y="209">/visionpsy/data.json</text>
+            <text class="node-tag" x="441" y="223">Benchmark only (28 cases)</text>
           </g>
 
-          <g class="mesh-node node-peer" data-node="peer_delegator">
-            <rect x="640" y="84" width="245" height="92" rx="14"></rect>
-            <text class="node-title" x="762" y="114">pqc_radar_peer</text>
-            <text class="node-sub" x="762" y="135">Origin #2: pqc.r7ai.xyz/agentic/</text>
-            <text class="node-tag" x="762" y="153">TLS 1.3 ML-KEM wire probe</text>
-            <text class="node-tag" x="762" y="167">sly_data: [probe_host]</text>
+          <g class="mesh-node node-guard" data-node="peer_delegator">
+            <rect x="545" y="88" width="160" height="74" rx="14"></rect>
+            <text class="node-title" x="625" y="117">peer_delegator</text>
+            <text class="node-sub" x="625" y="136">Sole peer gateway</text>
+            <text class="node-tag" x="625" y="151">sly_data: [probe_host]</text>
+          </g>
+
+          <g class="mesh-node node-peer" data-node="pqc_radar_peer">
+            <rect x="755" y="82" width="184" height="86" rx="14"></rect>
+            <text class="node-title" x="847" y="110">pqc_radar_peer</text>
+            <text class="node-sub" x="847" y="129">pqc.r7ai.xyz/agentic/</text>
+            <text class="node-tag" x="847" y="146">TLS 1.3 ML-KEM probe</text>
+            <text class="node-tag" x="847" y="160">Outbound: {host} only</text>
           </g>
         </svg>
 
         <div class="kpi-grid">
           <div class="kpi-card">
-            <span class="kpi-label">Stellar Vault (/orbit)</span>
-            <strong id="kpi-vault">Ready to probe</strong>
+            <span class="kpi-label">1 · Vault Safeguards (Testnet Demo)</span>
+            <strong id="kpi-vault">Ready to check</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">VisionPsy Safety</span>
-            <strong id="kpi-vision">Ready to inspect</strong>
+            <span class="kpi-label">2 · VisionPsy (Benchmark Only)</span>
+            <strong id="kpi-vision">Not a merchant scan</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Cross-Origin Peer (pqc.r7ai.xyz)</span>
+            <span class="kpi-label">3 · Peer TLS (pqc.r7ai.xyz)</span>
             <strong id="kpi-peer">Consent required</strong>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label">Sealed Receipts</span>
+            <span class="kpi-label">4 · Unsigned Local Receipt</span>
             <strong id="kpi-receipt">0 sealed</strong>
           </div>
         </div>
 
         <div class="wb-controls">
           <label class="host-label" for="wb-host">
-            Target Host
-            <input id="wb-host" type="text" value="cloudflare.com" placeholder="cloudflare.com">
+            Merchant Hostname (&le;140 chars, host only)
+            <input id="wb-host" type="text" value="stellar.org" maxlength="140" placeholder="stellar.org" autocomplete="off">
           </label>
-          <button id="wb-vault" type="button" class="btn btn-secondary">1. Inspect Stellar Vault</button>
-          <button id="wb-vision" type="button" class="btn btn-secondary">2. Inspect VisionPsy Safety</button>
-          <button id="wb-peer" type="button" class="btn btn-primary">3. Probe Peer (Consent Gate)</button>
-          <button id="wb-seal" type="button" class="btn btn-warn">4. Seal SHA-256 Receipt</button>
+          <button id="wb-vault" type="button" class="btn btn-secondary">1. Check Vault Safeguards</button>
+          <button id="wb-vision" type="button" class="btn btn-secondary">2. Load VisionPsy Benchmark</button>
+          <button id="wb-peer" type="button" class="btn btn-primary">3. Verify Merchant TLS (Consent Gate)</button>
+          <button id="wb-seal" type="button" class="btn btn-warn">4. Seal Canonical Receipt</button>
         </div>
 
         <div class="wb-split">
           <div id="wb-output" class="wb-output" aria-live="polite">
-            <div class="wb-out-title">Live Output</div>
-            <pre>Click any step above to execute live read-only checks with zero API key.
-Step 3 opens an explicit visitor Consent Dialog before contacting https://pqc.r7ai.xyz.
-Step 4 opens an explicit Confirmation Dialog before computing a local SHA-256 receipt.</pre>
+            <div class="wb-out-title">Live Evidence Output</div>
+            <pre>Run Steps 1–4 for a complete pre-payment merchant trust check (zero API key required).
+• Step 1 reads live Stellar Protocol 30 Testnet AgentVault spending safeguards (/orbit/api/status &amp; /orbit/mcp).
+• Step 2 loads static VisionPsy benchmark evidence (28 fixtures — explicitly distinct from a live merchant scan).
+• Step 3 opens an explicit Consent Dialog showing outbound data = {host} only before contacting https://pqc.r7ai.xyz.
+• Step 4 computes an unsigned local canonical SHA-256 receipt with downloadable JSON, verifier &amp; 1-byte tamper test.</pre>
           </div>
           <div class="wb-trace-box">
             <div class="wb-out-title">Execution &amp; Privacy Trace</div>
             <ul id="wb-trace" class="trace-list"></ul>
           </div>
+        </div>
+
+        <div id="receipt-lab" class="receipt-lab" aria-labelledby="receipt-lab-heading">
+          <div class="receipt-lab-head">
+            <div>
+              <h3 id="receipt-lab-heading">Canonical Receipt Verifier &amp; Tamper Test</h3>
+              <p class="panel-sub">Unsigned local Web Crypto <code>SHA-256</code> over recursive key-sorted compact JSON. Not signed or anchored on-chain unless explicitly submitted to an external signer/anchor.</p>
+            </div>
+            <span id="receipt-status-badge" class="verify-badge verify-idle">Awaiting sealed receipt</span>
+          </div>
+
+          <div class="receipt-actions">
+            <button id="rc-download" type="button" class="btn btn-secondary" disabled>Download Canonical Receipt JSON</button>
+            <button id="rc-verify" type="button" class="btn btn-primary" disabled>Verify SHA-256 (Web Crypto)</button>
+            <button id="rc-tamper" type="button" class="btn btn-danger" disabled>Tamper Test (Flip 1 Byte)</button>
+            <button id="rc-restore" type="button" class="btn btn-secondary" disabled>Restore Original</button>
+          </div>
+
+          <textarea id="receipt-json" class="receipt-textarea" rows="8" spellcheck="false" aria-label="Canonical receipt JSON envelope" placeholder="Seal a receipt in Step 4 (or paste a downloaded r7-agentic-trust-receipt/v1 JSON envelope here) to verify its SHA-256 digest in your browser."></textarea>
+
+          <div id="receipt-verify-result" class="verify-result" aria-live="polite">No verification run yet.</div>
         </div>
       </section>
 
@@ -155,8 +188,9 @@ Step 4 opens an explicit Confirmation Dialog before computing a local SHA-256 re
           <h2 id="assistant-heading">Interactive Multi-Agent Runtime (BYOK · Reference nsDeploy)</h2>
           <p>
             Run the published <code>r7_trust_mesh.network.json</code> directly in your browser using any supported provider key
-            (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, DeepSeek). Keys remain strictly in your browser and
-            are <strong>never</strong> forwarded to <code>pqc.r7ai.xyz</code> or MCP servers.
+            (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, DeepSeek). Visitor API keys are sent <strong>only</strong> to
+            your chosen model router (e.g. <code>api.otari.ai</code>, OpenRouter, OpenAI) and <strong>never</strong> touch peer origins
+            (<code>pqc.r7ai.xyz</code>) or MCP servers (<code>/orbit/mcp</code>).
           </p>
           <p id="assistant-status" class="assistant-status" role="status">Connecting the browser runtime…</p>
         </div>
@@ -173,7 +207,7 @@ Step 4 opens an explicit Confirmation Dialog before computing a local SHA-256 re
 
     <footer class="footer">
       <div class="container">
-        <span>R7 Agentic Trust Mesh · Pure Static HTTPS Hosting · MIT License (runtime Apache-2.0) · Built for the Open Agentic Web Challenge</span>
+        <span>R7 Agentic Trust Mesh v1.1.0 · Distinct browser origins (r7ai.xyz &amp; pqc.r7ai.xyz, same hosting IP) · MIT License (runtime Apache-2.0) · Open Agentic Web Challenge</span>
       </div>
     </footer>
   </body>

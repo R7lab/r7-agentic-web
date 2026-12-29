@@ -6,10 +6,10 @@ export class AssistantMount {
 
   static DIALOGS = {
     export_pqc_dossier: {
-      title: "Seal this SHA-256 PQC dossier?",
-      sentence: "We will compute a local tamper-evident SHA-256 dossier digest in your browser tab. No data is transmitted to any external server.",
+      title: "Seal this unsigned local SHA-256 PQC dossier?",
+      sentence: "We will compute an unsigned, local canonical SHA-256 digest in this browser tab. It is not signed or anchored on-chain unless explicitly submitted externally. Nothing leaves this tab; declining preserves prior probe history.",
       confirm: "Seal PQC dossier",
-      decline: "Don't seal",
+      decline: "Cancel (keep history)",
     },
   };
 
@@ -228,7 +228,11 @@ export class AssistantMount {
       });
       const confirmed = await new Promise((resolve) => AssistantMount.openDialog(content, resolve));
       if (!confirmed) {
-        show("Dossier Sealing Declined", { status: "cancelled", message: "Nothing was sealed." });
+        show("Dossier Sealing Cancelled (History Preserved)", {
+          status: "cancelled",
+          priorProbePreserved: Boolean(PqcData.state.lastProbe),
+          message: "Dossier sealing was cancelled. Prior read-only probe history remains intact.",
+        });
         return;
       }
       const dossier = await PqcData.exportDossier(args);

@@ -40,7 +40,7 @@ class SiteActions {
   static visionPsyAction() {
     return {
       name: "inspect_visionpsy_case",
-      description: "Query live VisionPsy visual-deception benchmark cases from /visionpsy/data.json (28 cases plus the paypa1 homoglyph NCC forensic proof). Read-only.",
+      description: "Query static VisionPsy visual-deception benchmark fixtures from /visionpsy/data.json (28 cases plus the paypa1 homoglyph NCC forensic proof). Clearly labeled as benchmark evidence, NOT a live merchant-specific impersonation scan. Read-only.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -60,7 +60,7 @@ class SiteActions {
   static sealReceiptAction() {
     return {
       name: "seal_trust_receipt",
-      description: "Seal a local tamper-evident Web Crypto SHA-256 Trust Receipt binding the checked Stellar vault, VisionPsy, and PQC-Radar evidence. The browser asks the visitor to confirm before sealing. No data leaves this tab.",
+      description: "Compute an unsigned local Web Crypto SHA-256 digest over a canonical key-sorted receipt binding checked Stellar vault, VisionPsy benchmark, and PQC-Radar peer evidence. Not signed or anchored on-chain unless explicitly submitted externally. The browser asks the visitor to confirm before sealing; cancelling preserves prior read-only check history.",
       effect: "irreversible",
       slyData: {
         reads: ["probe_host"],
