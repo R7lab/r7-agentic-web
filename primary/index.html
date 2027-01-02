@@ -1,214 +1,2362 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>R7 Agentic Trust Mesh — Pre-Payment Merchant Trust Check (r7ai.xyz)</title>
-    <meta name="description" content="Two-origin Open Agentic Web trust mesh (v1.1.0) featuring a consent-gated pre-payment merchant trust check: Stellar Protocol 30 AgentVault safeguards, VisionPsy benchmark evidence, delegated PQC-Radar TLS 1.3 verification, and browser-verifiable canonical SHA-256 receipts.">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="R7 Agentic Trust Mesh — Dual-Origin Open Agentic Web">
-    <meta property="og:description" content="Pre-payment merchant trust check across two live HTTPS origins: Stellar AgentVault MCP, VisionPsy benchmark evidence, privacy-minimized consent-gated PQC-Radar TLS 1.3 probes, and verifiable canonical SHA-256 receipts.">
-    <meta property="og:url" content="https://r7ai.xyz/agentic/">
-    <meta property="og:image" content="https://r7ai.xyz/agentic/og.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="R7 Agentic Trust Mesh — Dual-Origin Open Agentic Web">
-    <meta name="twitter:description" content="Two live HTTPS origins passing Stage 1 check_site.mjs + headless security E2E: delegated hostname-only peer probes, explicit consent, canonical SHA-256 receipt verifier &amp; tamper test.">
-    <meta name="twitter:image" content="https://r7ai.xyz/agentic/og.png">
-    <link rel="canonical" href="https://r7ai.xyz/agentic/">
-    <link rel="agent-manifest" href="./agent-manifest.json">
-    <link rel="stylesheet" href="./style.css">
-    <script type="module" src="./site.js"></script>
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container">
-        <div class="hero-badges">
-          <span class="badge badge-live">v1.1.0 · MVP Profile 0.3 · Live 2-Origin Mesh</span>
-          <span class="badge badge-origin">Origin: https://r7ai.xyz/agentic/</span>
-          <a class="badge badge-peer" href="https://pqc.r7ai.xyz/agentic/" target="_blank" rel="noopener">Peer: https://pqc.r7ai.xyz/agentic/ ↗</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d10">
+  <meta name="color-scheme" content="dark">
+  <title>R7 Agentic Trust Mesh — Verifiable agent handoffs</title>
+  <meta name="description" content="Trace agent calls across two live HTTPS origins. Inspect Stellar Testnet evidence, explore VisionPsy fixtures, probe a TLS 1.3 ML-KEM peer and verify local SHA-256 receipts.">
+  <link rel="canonical" href="https://r7ai.xyz/agentic/">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="preload" as="image" href="/agentic/hero-v2.jpg" fetchpriority="high">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="R7">
+  <meta property="og:title" content="R7 Agentic Trust Mesh">
+  <meta property="og:description" content="Two live origins. Traceable agent handoffs. Locally verifiable evidence.">
+  <meta property="og:url" content="https://r7ai.xyz/agentic/">
+  <meta property="og:image" content="https://r7ai.xyz/agentic/og.png">
+  <meta property="og:image:alt" content="R7 Agentic Trust Mesh">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="R7 Agentic Trust Mesh">
+  <meta name="twitter:description" content="Inspect the evidence behind agent handoffs, without an API key.">
+  <meta name="twitter:image" content="https://r7ai.xyz/agentic/og.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d10;
+      --surface: #0d1418;
+      --raised: #111b20;
+      --ink: #f2f6f6;
+      --muted: #a4b1b8;
+      --quiet: #88999f;
+      --line: rgba(184, 211, 219, .15);
+      --line-strong: rgba(184, 211, 219, .26);
+      --mint: #a2f1df;
+      --mint-bright: #b8faea;
+      --mint-wash: rgba(135, 237, 212, .08);
+      --mint-line: rgba(135, 237, 212, .27);
+      --red: #ffadab;
+      --gold: #e8ca97;
+      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --gutter: clamp(24px, 6.65vw, 112px);
+      --max: 1376px;
+      --header: 80px;
+      --radius: 18px;
+      --section: clamp(84px, 8.4vw, 136px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header) + 24px);
+      background: var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 16px/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body, main, section, article, aside, div, header, footer, nav, figure, form, fieldset {
+      min-width: 0;
+    }
+    h1, h2, h3, h4, p, figure, ul, ol, dl, pre { margin: 0; }
+    h1, h2, h3, h4 { text-wrap: balance; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    button, summary { cursor: pointer; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:disabled { cursor: not-allowed; }
+    a, button, summary, input, textarea, [tabindex] { outline-offset: 5px; }
+    :focus-visible { outline: 2px solid var(--mint); }
+    ::selection { color: #081b17; background: var(--mint); }
+    svg { display: block; flex-shrink: 0; }
+    img { display: block; max-width: 100%; }
+    code, pre, kbd, samp { font-family: var(--mono); }
+    code { overflow-wrap: anywhere; }
+    [hidden] { display: none !important; }
+    .wrap {
+      width: min(calc(100% - var(--gutter) * 2), var(--max));
+      margin-inline: auto;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .skip {
+      position: fixed;
+      z-index: 100;
+      top: 12px;
+      left: 12px;
+      padding: 12px 20px;
+      color: #071c17;
+      background: var(--mint);
+      border-radius: 8px;
+      transform: translateY(-160%);
+    }
+    .skip:focus { transform: translateY(0); }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon.small { width: 16px; height: 16px; }
+    .icon.tiny { width: 13px; height: 13px; }
+    .mark { width: 55px; height: 29px; fill: currentColor; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      width: fit-content;
+      color: #f8fbfb;
+    }
+    .version {
+      color: #a7b6bb;
+      font: 12px/1.2 var(--mono);
+      letter-spacing: -.025em;
+      border-left: 1px solid var(--line-strong);
+      padding: 3px 0 3px 16px;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--header);
+      background: rgba(6, 11, 14, .73);
+      border-bottom: 1px solid rgba(211, 233, 238, .13);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+    }
+    .header-inner {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+    }
+    .site-nav {
+      height: 100%;
+      display: flex;
+      align-items: stretch;
+      gap: clamp(22px, 2.45vw, 40px);
+    }
+    .site-nav a {
+      position: relative;
+      display: flex;
+      align-items: center;
+      color: #adb9bf;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -.01em;
+      transition: color .2s;
+    }
+    .site-nav a:hover, .site-nav a[aria-current] { color: #fff; }
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      inset-inline: 0;
+      height: 2px;
+      background: var(--mint);
+      opacity: 0;
+      transform: scaleX(.4);
+      transition: opacity .2s, transform .2s;
+    }
+    .site-nav a[aria-current]::after { opacity: 1; transform: scaleX(1); }
+    .header-tools {
+      display: flex;
+      align-items: center;
+      justify-self: end;
+      gap: 10px;
+    }
+    .github-link, .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 40px;
+      padding-inline: 17px;
+      color: #edf3f3;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: -.015em;
+      border: 1px solid rgba(220, 239, 242, .25);
+      border-radius: 100px;
+      background: rgba(255, 255, 255, .025);
+      transition: background .2s, border-color .2s;
+    }
+    .github-link:hover, .menu-toggle:hover {
+      background: rgba(255, 255, 255, .08);
+      border-color: rgba(220, 239, 242, .48);
+    }
+    .github-link .github-icon { width: 17px; height: 17px; fill: currentColor; }
+    .github-link .icon { color: #b2c1c6; }
+    .menu-toggle { display: none; width: 40px; padding: 0; }
+    .menu-toggle .close-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-icon { display: none; }
+    .menu-toggle[aria-expanded="true"] .close-icon { display: block; }
+
+    /* The artwork spans the entire opening composition, including the masthead. */
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      flex-direction: column;
+      margin-top: calc(var(--header) * -1);
+      padding-top: var(--header);
+      min-height: clamp(670px, 50.3vw, 872px);
+      background: #060b0e;
+    }
+    .hero-art {
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-art img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 53% 52%;
+    }
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(4, 9, 12, .76) 0%, rgba(4, 9, 12, .51) 26%, rgba(4, 9, 12, .12) 53%, transparent 72%),
+        linear-gradient(180deg, rgba(4, 9, 12, .23), transparent 25%, transparent 66%, rgba(4, 9, 12, .16) 79%, rgba(5, 11, 14, .76) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding-block: clamp(68px, 5.7vw, 105px) clamp(88px, 7.3vw, 132px);
+    }
+    .hero-copy { width: min(54%, 720px); }
+    .challenge {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--mint);
+      font-size: 11px;
+      line-height: 1.4;
+      letter-spacing: .145em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .challenge .icon { width: 18px; height: 18px; stroke-width: 1.6; }
+    .challenge .prize {
+      padding-left: 13px;
+      margin-left: 2px;
+      border-left: 1px solid rgba(162, 241, 223, .38);
+      font: 500 12px/1.1 var(--mono);
+      letter-spacing: .015em;
+    }
+    .challenge:hover { color: #dcfff7; }
+    .hero h1 {
+      margin: 25px 0 24px -.047em;
+      color: #f4f7f7;
+      font-size: clamp(84px, 7.8vw, 130px);
+      line-height: .955;
+      font-weight: 500;
+      letter-spacing: -.069em;
+      -webkit-text-stroke: .014em;
+    }
+    .hero h1 .title-line { display: block; white-space: nowrap; }
+    .hero-description {
+      max-width: 25.6em;
+      font-size: clamp(18px, 1.39vw, 22px);
+      color: #bfcbd0;
+      line-height: 1.52;
+      letter-spacing: -.017em;
+      text-wrap: pretty;
+    }
+    .hero-actions {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 44px;
+      padding: 12px 20px;
+      font: 500 14px/1.3 var(--sans);
+      letter-spacing: -.012em;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .025);
+      border-radius: 9px;
+      transition: background .2s, border-color .2s, color .2s, transform .2s;
+    }
+    .button:not(:disabled):hover {
+      background: rgba(255, 255, 255, .075);
+      border-color: rgba(207, 232, 237, .43);
+    }
+    .button:not(:disabled):active { transform: translateY(1px); }
+    .button.primary {
+      color: #09231d;
+      font-weight: 600;
+      border-color: var(--mint);
+      background: var(--mint);
+    }
+    .button.primary:not(:disabled):hover {
+      background: var(--mint-bright);
+      border-color: var(--mint-bright);
+    }
+    .button:disabled { opacity: .42; }
+    .hero-actions .button {
+      border-radius: 100px;
+      min-height: 54px;
+      padding-inline: 25px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .hero-actions .primary { gap: 19px; }
+    .hero-actions .primary .icon { width: 19px; height: 19px; }
+    .hero-actions .primary:hover .icon { transform: translateY(2px); }
+    .hero-actions .secondary {
+      color: #f3f6f6;
+      border-color: rgba(217, 235, 240, .32);
+      background: rgba(13, 22, 26, .34);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .hero-actions .play { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+    .origin-route {
+      position: absolute;
+      right: 1%;
+      bottom: clamp(63px, 6.25vw, 112px);
+      display: flex;
+      align-items: center;
+      width: min(43%, 530px);
+      gap: 12px;
+    }
+    .origin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 9px 15px;
+      background: rgba(6, 14, 18, .62);
+      border: 1px solid rgba(202, 231, 237, .23);
+      border-radius: 30px;
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      font: 12px/1.2 var(--mono);
+      color: #d9e6e9;
+      white-space: nowrap;
+      transition: background .2s, border-color .2s;
+    }
+    .origin:hover { background: #122520; border-color: var(--mint-line); }
+    .signal {
+      display: inline-block;
+      height: 6px;
+      width: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(160, 241, 221, .12), 0 0 10px rgba(160, 241, 221, .4);
+    }
+    .route-line {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: rgba(198, 235, 232, .9);
+    }
+    .route-line::before, .route-line::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(192, 234, 228, .44);
+    }
+    .route-line .icon { width: 19px; height: 19px; }
+
+    /* Published facts are kept separate from per-run results. */
+    .proof-strip {
+      border-block: 1px solid var(--line);
+      background: #0b1115;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-block: 32px;
+    }
+    .proof {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: clamp(13px, 1.3vw, 22px);
+      padding-inline: clamp(24px, 3.1vw, 54px) 12px;
+      border-left: 1px solid var(--line);
+    }
+    .proof:first-child { padding-left: 0; border-left: 0; }
+    .proof:last-child { padding-right: 0; }
+    .proof > .icon {
+      width: 31px;
+      height: 31px;
+      color: var(--mint);
+      stroke-width: 1.35;
+    }
+    .proof strong {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: clamp(15px, 1.18vw, 19px);
+      line-height: 1.35;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      color: #e7efef;
+    }
+    .proof strong .icon { color: #95a8af; transition: transform .2s; }
+    .proof p {
+      margin-top: 4px;
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+    a.proof:hover strong { color: var(--mint); }
+    a.proof:hover strong .icon { transform: translate(2px, -2px); color: var(--mint); }
+
+    /* Shared editorial structure */
+    .section { padding-block: var(--section); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 38px;
+    }
+    .section-index {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      font: 500 11px/1.4 var(--mono);
+      letter-spacing: .13em;
+      color: var(--mint);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .section-index::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--mint);
+      opacity: .75;
+    }
+    .section-title {
+      font-size: clamp(42px, 4.05vw, 66px);
+      letter-spacing: -.055em;
+      line-height: 1.075;
+      font-weight: 500;
+      margin-left: -.04em;
+    }
+    .section-description {
+      max-width: 580px;
+      margin-top: 17px;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      letter-spacing: -.012em;
+      text-wrap: pretty;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--mint);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .text-link:hover { color: #e0fff6; }
+    .text-link:hover .icon { transform: translate(1px, -1px); }
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      color: var(--mint);
+      background: var(--mint-wash);
+      border: 1px solid var(--mint-line);
+      border-radius: 100px;
+      font-size: 13px;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: var(--radius);
+    }
+    .panel-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      min-height: 66px;
+      padding: 17px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -.02em;
+    }
+    .panel-title .icon { color: #9eb1b9; }
+    .panel-note {
+      color: var(--quiet);
+      font: 11px/1.5 var(--mono);
+      text-align: right;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 7px;
+      border-radius: 5px;
+      color: var(--muted);
+      background: rgba(180, 212, 224, .065);
+      border: 1px solid rgba(180, 212, 224, .12);
+      font: 10px/1.1 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .055em;
+      white-space: nowrap;
+    }
+    .tag.live { color: var(--mint); background: var(--mint-wash); border-color: var(--mint-line); }
+    .tag.fixture { color: var(--gold); background: rgba(229, 194, 138, .07); border-color: rgba(229, 194, 138, .2); }
+
+    /* Workbench */
+    #workbench {
+      background: radial-gradient(ellipse at 30% 38%, rgba(43, 97, 91, .055), transparent 65%);
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(390px, 1fr);
+      gap: 20px;
+    }
+    .mesh-panel { display: flex; flex-direction: column; overflow: hidden; }
+    .mesh-field {
+      position: relative;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      min-height: 350px;
+      padding: 15px;
+      background-color: #0b1216;
+      background-image:
+        radial-gradient(ellipse at center, rgba(73, 171, 151, .075), transparent 66%),
+        radial-gradient(rgba(178, 216, 222, .13) .8px, transparent .8px);
+      background-size: auto, 20px 20px;
+      background-position: center;
+    }
+    #mesh-graph {
+      display: block;
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      overflow: visible;
+      font-family: var(--sans);
+    }
+    #mesh-graph [data-edge] {
+      fill: none;
+      stroke: #41575e;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke .25s;
+    }
+    #mesh-graph [data-edge="peer"] { stroke: #729a96; stroke-dasharray: 5 5; }
+    #mesh-graph [data-edge].is-active {
+      stroke: var(--mint);
+      stroke-width: 2.7;
+      stroke-dasharray: 8 5;
+      filter: drop-shadow(0 0 4px rgba(128, 242, 215, .6));
+      animation: route-pulse .85s linear infinite;
+    }
+    @keyframes route-pulse { to { stroke-dashoffset: -26; } }
+    #mesh-graph .boundary {
+      fill: rgba(112, 205, 186, .025);
+      stroke: rgba(147, 221, 204, .35);
+      stroke-dasharray: 4 5;
+    }
+    #mesh-graph [data-node] { cursor: pointer; outline: none; }
+    #mesh-graph .node-box {
+      fill: #131f25;
+      stroke: #31444c;
+      stroke-width: 1.1;
+      transition: fill .2s, stroke .2s;
+    }
+    #mesh-graph .node-symbol {
+      fill: none;
+      stroke: #b5c8cf;
+      stroke-width: 1.55;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    #mesh-graph .node-label { fill: #e4edef; font-size: 16px; font-weight: 500; letter-spacing: -.3px; }
+    #mesh-graph .node-sub { fill: #9eb0b7; font-family: var(--mono); font-size: 11.5px; }
+    #mesh-graph .terminal-label { fill: #9eb0b7; font-size: 12px; text-anchor: middle; }
+    #mesh-graph .terminal { fill: #101c21; stroke: #344b53; }
+    #mesh-graph [data-node="trust_coordinator"] .node-box { fill: #152d2a; stroke: #497c70; }
+    #mesh-graph [data-node="trust_coordinator"] .node-symbol { stroke: var(--mint); }
+    #mesh-graph [data-node="trust_coordinator"] .node-sub { fill: #9ccdc0; }
+    #mesh-graph [data-node]:hover .node-box,
+    #mesh-graph [data-node]:focus-visible .node-box,
+    #mesh-graph [data-node][aria-pressed="true"] .node-box {
+      stroke: #89c8ba;
+      fill: #19332f;
+    }
+    #mesh-graph [data-node]:focus-visible .node-box { stroke-width: 2.5; }
+    #mesh-graph [data-node].is-active .node-box {
+      fill: #1b443b;
+      stroke: var(--mint);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 8px rgba(119, 238, 209, .24));
+    }
+    #mesh-graph [data-node].is-active .node-symbol { stroke: var(--mint); }
+    #mesh-graph [data-node].is-active .node-sub { fill: #c6f7eb; }
+    .mesh-caption {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 18px 24px;
+      border-top: 1px solid var(--line);
+      min-height: 78px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .mesh-caption .icon { margin-top: 2px; color: var(--mint); }
+    .command-panel { overflow: hidden; display: flex; flex-direction: column; }
+    .command {
+      flex: 1;
+      padding: 21px 24px;
+      display: grid;
+      align-items: center;
+      gap: 14px;
+      grid-template-columns: minmax(0, 1fr) auto;
+      border-bottom: 1px solid var(--line);
+    }
+    .command:last-child { border-bottom: none; }
+    .command h3 {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.4;
+    }
+    .command .hint {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .kpi {
+      display: block;
+      color: #94aab1;
+      margin-top: 7px;
+      font: 11.5px/1.5 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    .kpi.is-active, .kpi.ok, .kpi.pass, .kpi.success, .kpi[data-state="pass"] { color: var(--mint); }
+    .kpi.error, .kpi.fail, .kpi[data-state="fail"] { color: var(--red); }
+    .command .button { min-width: 116px; padding-inline: 15px; }
+    .command .button .icon { width: 15px; height: 15px; }
+    .command.peer-command { display: block; }
+    .peer-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .peer-heading .kpi { text-align: right; }
+    .host-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .host-field { display: grid; gap: 6px; }
+    .host-field label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    #wb-host, #receipt-json {
+      min-width: 0;
+      width: 100%;
+      background: #080f13;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      outline: none;
+      color: #e5eff1;
+      font: 14px/1.5 var(--mono);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    #wb-host { height: 44px; padding: 10px 13px; }
+    #wb-host:focus, #receipt-json:focus {
+      border-color: var(--mint);
+      box-shadow: 0 0 0 3px rgba(162, 241, 223, .09);
+    }
+    .consent-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #a7b9bf;
+    }
+    .consent-note .icon { margin-top: 2px; color: #94b9ae; }
+    .seal-command { background: rgba(128, 232, 207, .035); }
+    .seal-command .button { min-width: 124px; }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(390px, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .output-panel, .trace-panel { overflow: hidden; }
+    #wb-output {
+      padding: 22px 24px 25px;
+      background: #0a1115;
+      min-height: 183px;
+    }
+    .wb-out-title {
+      color: #b9d3cf;
+      font: 500 13px/1.5 var(--mono);
+      margin-bottom: 12px;
+      overflow-wrap: anywhere;
+    }
+    #wb-output pre, .trace-body pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      color: #a7bac1;
+      font: 12.5px/1.75 var(--mono);
+      max-height: 405px;
+      overflow: auto;
+      scrollbar-color: #344a50 transparent;
+    }
+    #wb-output a, .trace-body a { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
+    #wb-trace {
+      padding: 6px 24px;
+      list-style: none;
+      min-height: 183px;
+      max-height: 460px;
+      overflow-y: auto;
+      scrollbar-color: #344a50 transparent;
+    }
+    #wb-trace:empty::before {
+      content: "Run a check to see its route and result.";
+      display: block;
+      padding: 19px 0;
+      color: var(--quiet);
+      font-size: 14px;
+    }
+    .trace-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    .trace-item:last-child { border-bottom: none; }
+    .trace-badge {
+      display: inline-flex;
+      flex-shrink: 0;
+      padding: 4px 7px;
+      max-width: 35%;
+      border: 1px solid var(--mint-line);
+      border-radius: 5px;
+      background: var(--mint-wash);
+      color: var(--mint);
+      line-height: 1.35;
+      font: 11px/1.4 var(--mono);
+      overflow-wrap: anywhere;
+    }
+    .trace-item.error .trace-badge, .trace-badge.error, .trace-badge.fail {
+      color: var(--red);
+      border-color: rgba(255, 173, 171, .25);
+      background: rgba(255, 173, 171, .07);
+    }
+    .trace-body { flex: 1; min-width: 0; line-height: 1.6; }
+    .trace-body strong { font-weight: 500; color: var(--ink); }
+    .trace-body small, .trace-body time { color: var(--quiet); }
+    .trace-body code { font-size: 12px; }
+    .provenance {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 34px;
+    }
+    .provenance article { padding-right: 12px; }
+    .provenance h3 {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: #dbe6e8;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .provenance h3 .icon { color: #8ca7ac; }
+    .provenance p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .provenance code { color: #b8d4cf; font-size: .93em; }
+    .provenance a { color: #c5dedb; text-decoration: underline; text-decoration-color: #57716e; text-underline-offset: 3px; }
+    .provenance a:hover { color: var(--mint); }
+
+    /* Receipt lab */
+    #receipts { background: #0a1014; }
+    .receipt-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      gap: clamp(48px, 7vw, 116px);
+      align-items: start;
+    }
+    .receipt-copy { padding-top: 13px; }
+    .receipt-copy .section-description { max-width: 430px; }
+    .receipt-steps {
+      margin-top: 30px;
+      list-style: none;
+      padding: 0;
+      counter-reset: lab;
+    }
+    .receipt-steps li {
+      counter-increment: lab;
+      position: relative;
+      padding: 0 0 19px 37px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .receipt-steps li::before {
+      content: counter(lab);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 23px;
+      height: 23px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      color: #b7c9ce;
+      font: 11px/1 var(--mono);
+    }
+    .receipt-steps strong { color: #dce8ea; font-weight: 500; }
+    .receipt-copy .text-link { margin-top: 6px; }
+    .receipt-panel { overflow: hidden; }
+    .verify-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      font: 11px/1.4 var(--mono);
+      max-width: 60%;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .verify-badge::before {
+      content: "";
+      flex: 0 0 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .verify-idle { color: #aabac0; background: rgba(199, 224, 232, .04); }
+    .verify-pass { color: var(--mint); border-color: var(--mint-line); background: var(--mint-wash); }
+    .verify-fail { color: var(--red); border-color: rgba(255, 173, 171, .3); background: rgba(255, 173, 171, .06); }
+    .receipt-editor { padding: 22px; }
+    #receipt-json {
+      display: block;
+      height: 252px;
+      min-height: 160px;
+      resize: vertical;
+      padding: 18px;
+      font: 12.5px/1.65 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      tab-size: 2;
+      scrollbar-color: #344a50 transparent;
+    }
+    #receipt-json::placeholder { color: #809199; opacity: 1; }
+    .receipt-tools {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .receipt-tools .button { padding-inline: 15px; min-height: 41px; font-size: 13px; gap: 8px; }
+    .receipt-tools .button .icon { width: 16px; height: 16px; }
+    #rc-download { margin-left: auto; }
+    .verify-result {
+      padding: 13px 15px;
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font: 12px/1.65 var(--mono);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--muted);
+    }
+    .verify-result:empty { display: none; }
+    .verify-result-pass { border-color: var(--mint-line); color: var(--mint); background: var(--mint-wash); }
+    .verify-result-fail { border-color: rgba(255, 173, 171, .3); color: var(--red); background: rgba(255, 173, 171, .06); }
+    .receipt-disclosure {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 17px 22px;
+      color: #a6b7be;
+      border-top: 1px solid var(--line);
+      background: rgba(0, 0, 0, .1);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .receipt-disclosure .icon { margin-top: 2px; color: #a1b8bc; }
+
+    /* Embedded reference runtime */
+    .runtime-note {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      max-width: 360px;
+      margin-bottom: 2px;
+      padding: 16px 18px;
+      border-left: 1px solid var(--mint-line);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .runtime-note .icon { color: var(--mint); margin-top: 2px; }
+    .runtime-frame {
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    #assistant-status {
+      padding: 15px 23px;
+      color: #b1c4ca;
+      font: 12px/1.65 var(--mono);
+      overflow-wrap: anywhere;
+      border-bottom: 1px solid var(--line);
+    }
+    #assistant-status:empty { display: none; }
+    #assistant-status a { color: var(--mint); text-decoration: underline; }
+    #agent-app {
+      --ns-bg: #0b1216;
+      --ns-fg: #ecf4f5;
+      --ns-primary: #176f62;
+      --ns-accent: #a2f1df;
+      --ns-border: #304149;
+      --ns-panelbg: #111b20;
+      --ns-msgbg: #18262d;
+      --ns-muted: #aabdc4;
+      --ns-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 31%);
+      grid-template-areas: "header header" "chat agents" "chat settings";
+      grid-template-rows: auto auto 1fr;
+      color: var(--ns-fg);
+      background: var(--ns-bg);
+      font-family: var(--ns-font);
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    #agent-app [data-ns-slot] { min-width: 0; max-width: 100%; }
+    #agent-app [data-ns-slot="header"] { grid-area: header; }
+    #agent-app [data-ns-slot="chat"] { grid-area: chat; }
+    #agent-app [data-ns-slot="agents"] { grid-area: agents; }
+    #agent-app [data-ns-slot="settings"] { grid-area: settings; }
+    #agent-app :is(input, textarea, select, img, pre, table) { max-width: 100%; }
+    #agent-app pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #agent-app a { text-decoration: underline; text-underline-offset: 3px; }
+    /* Dark-surface overrides for runtime/ui.js hardcoded light cards */
+    #agent-app .ns-anode,
+    #agent-app .ns-widget,
+    #agent-app .ns-w-choice,
+    #agent-app .ns-tbox {
+      background: #142229;
+      color: var(--ns-fg);
+      border-color: var(--ns-border);
+    }
+    #agent-app .ns-w-choice:hover:not(:disabled) {
+      background: #1b2e37;
+      border-color: var(--ns-accent);
+    }
+    #agent-app .ns-anode .ns-aname { color: var(--ns-fg); }
+    #agent-app .ns-anode .ns-arole,
+    #agent-app .ns-anode .ns-aaddr { color: var(--ns-muted); }
+    #agent-app .ns-anode .ns-adot { background: #4b616a; }
+    #agent-app .ns-modal-card {
+      background: #111b20;
+      color: var(--ns-fg);
+      border: 1px solid var(--ns-border);
+    }
+    #agent-app .ns-modal-card pre,
+    #agent-app .ns-mact,
+    #agent-app .ns-row,
+    #agent-app .ns-row pre {
+      background: #0d161b;
+      color: var(--ns-fg);
+      border-color: var(--ns-border);
+    }
+    #agent-app .ns-row.k-remote_call { background: #261421; border-left-color: #f472b6; }
+    #agent-app .ns-row.k-mcp_call { background: #102423; border-left-color: #2dd4bf; }
+    #agent-app .ns-row.status-error { background: #271516; border-left-color: #f87171; }
+    #agent-app .ns-consent {
+      background: #241d11;
+      color: #fef3c7;
+      border-color: #f59e0b;
+    }
+    #agent-app .ns-consent-sub { color: #fde68a; }
+    #agent-app .ns-consent-req { color: #f5e6c8; }
+    #agent-app .ns-consent-actions button.ghost { color: #fcd34d; border-color: #f59e0b; }
+    #agent-app .ns-consent-done { color: #86efac; }
+    #agent-app .ns-linker {
+      background: #0e1f2c;
+      color: #e0f2fe;
+      border-color: #38bdf8;
+    }
+    #agent-app .ns-linker-sub { color: #bae6fd; }
+    #agent-app .ns-linker-form input { background: #09131a; color: var(--ns-fg); }
+
+    /* Discovery and source directory */
+    #resources { background: #0a1014; }
+    .registry {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 23px;
+      padding: 29px 32px;
+      margin-bottom: 32px;
+      border: 1px solid rgba(149, 222, 205, .21);
+      border-radius: var(--radius);
+      background: linear-gradient(110deg, rgba(103, 224, 195, .065), rgba(103, 224, 195, .017));
+    }
+    .registry-icon {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 51px;
+      height: 51px;
+      color: var(--mint);
+      border: 1px solid var(--mint-line);
+      border-radius: 50%;
+      background: var(--mint-wash);
+    }
+    .registry-icon .icon { width: 25px; height: 25px; }
+    .registry h3 { color: #e4f0ee; font-size: 19px; font-weight: 500; letter-spacing: -.025em; line-height: 1.4; }
+    .registry p { color: var(--muted); font-size: 14px; margin-top: 5px; }
+    .registry code { font-size: .93em; color: #c5d8d8; }
+    .registry .text-link { margin-left: auto; flex-shrink: 0; }
+    .directory {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(26px, 3.9vw, 65px);
+    }
+    .directory h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 0 18px;
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+    .directory h3 .icon { color: #a8bfbe; }
+    .link-list { list-style: none; padding: 0; }
+    .link-list li { border-top: 1px solid var(--line); }
+    .link-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 1px;
+      min-height: 54px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #cbd7db;
+      transition: color .2s;
+      overflow-wrap: anywhere;
+    }
+    .link-list a .icon { color: #7c929b; transition: transform .2s; }
+    .link-list a:hover { color: var(--mint); }
+    .link-list a:hover .icon { color: var(--mint); transform: translate(2px, -2px); }
+    .link-list small {
+      display: block;
+      color: var(--quiet);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+    .link-list code { font-size: 12.5px; }
+    .link-list a small code { font-size: 11.5px; }
+    .directory .group-label {
+      padding: 20px 0 8px;
+      color: var(--quiet);
+      font: 11px/1.5 var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      border-top: 0;
+    }
+    .directory .group-label + li { border-top: none; }
+    .directory .group-label + li a { padding-top: 7px; }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-block: 47px;
+      background: #070c0f;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr auto;
+      gap: 50px;
+      align-items: start;
+    }
+    .footer-brand { display: flex; gap: 19px; align-items: flex-start; }
+    .footer-brand .mark { width: 45px; height: 24px; margin-top: 2px; }
+    .footer-brand strong { font-size: 14px; font-weight: 500; letter-spacing: -.01em; }
+    .site-footer p {
+      color: #91a3ab;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .footer-brand p { margin-top: 4px; }
+    .footer-facts p + p { margin-top: 5px; }
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #bccbd0;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .back-top:hover { color: var(--mint); }
+
+    /* Consent surfaces are created by the existing site module. */
+    dialog.assistant-review {
+      width: min(530px, calc(100% - 32px));
+      max-width: calc(100% - 32px);
+      max-height: min(86dvh, 820px);
+      overflow: auto;
+      padding: clamp(23px, 3vw, 34px);
+      margin: auto;
+      border: 1px solid rgba(188, 223, 228, .25);
+      border-radius: 19px;
+      background: #101a1f;
+      color: var(--ink);
+      box-shadow: 0 32px 120px rgba(0, 0, 0, .55);
+      font: 15px/1.6 var(--sans);
+      overflow-wrap: anywhere;
+      scrollbar-color: #3f585e transparent;
+    }
+    dialog.assistant-review::backdrop {
+      background: rgba(1, 6, 9, .76);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+    dialog.assistant-review h2, dialog.assistant-review h3 {
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 500;
+      letter-spacing: -.035em;
+      margin-bottom: 15px;
+    }
+    dialog.assistant-review p { margin-block: 12px; color: #b8c8cf; }
+    dialog.assistant-review strong { color: #e7f2f3; font-weight: 600; }
+    dialog.assistant-review a { color: var(--mint); text-decoration: underline; }
+    dialog.assistant-review dl {
+      display: grid;
+      grid-template-columns: minmax(90px, .65fr) minmax(0, 1.35fr);
+      gap: 12px 16px;
+      padding: 18px 0;
+      margin: 20px 0;
+      border-block: 1px solid var(--line);
+    }
+    dialog.assistant-review dt { color: var(--muted); font-size: 13px; }
+    dialog.assistant-review dd { margin: 0; color: #d9edec; font: 13px/1.6 var(--mono); overflow-wrap: anywhere; }
+    dialog.assistant-review details {
+      margin-block: 16px;
+      padding: 12px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #0a1216;
+      font-size: 13px;
+    }
+    dialog.assistant-review summary { color: #c9dedf; }
+    dialog.assistant-review pre {
+      margin-top: 12px;
+      font: 12px/1.7 var(--mono);
+      color: #a7c0c6;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 220px;
+      overflow: auto;
+    }
+    dialog.assistant-review .dialog-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 25px;
+    }
+    dialog.assistant-review button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 19px;
+      font: 600 14px/1.3 var(--sans);
+      color: #09231d;
+      border-radius: 9px;
+      border: 1px solid var(--mint);
+      background: var(--mint);
+    }
+    dialog.assistant-review button:hover { background: var(--mint-bright); }
+    dialog.assistant-review button.assistant-decline {
+      background: transparent;
+      color: #dce8ea;
+      font-weight: 500;
+      border-color: var(--line-strong);
+    }
+    dialog.assistant-review button.assistant-decline:hover { background: rgba(255, 255, 255, .06); }
+
+    @media (min-width: 1800px) {
+      .hero { min-height: min(53vw, 1060px); }
+    }
+    @media (max-width: 1180px) {
+      :root { --gutter: 5.2vw; }
+      .site-nav { gap: 24px; }
+      .hero-copy { width: 56%; }
+      .hero-description { max-width: 24em; }
+      .proof { padding-left: 24px; gap: 14px; }
+      .proof > .icon { width: 27px; height: 27px; }
+      .work-grid, .evidence-grid { grid-template-columns: minmax(0, 1.3fr) minmax(365px, 1fr); gap: 16px; }
+      .command { padding: 19px 20px; }
+      .command .button { min-width: 105px; }
+      .panel-heading { padding-inline: 20px; }
+      .receipt-layout { gap: 48px; }
+      .receipt-tools .button { padding-inline: 12px; }
+      .receipt-editor { padding: 18px; }
+      .receipt-tools #rc-download { margin-left: 0; }
+    }
+    @media (max-width: 980px) {
+      :root { --header: 72px; --section: 86px; }
+      .header-inner { gap: 14px; }
+      .site-nav { gap: 19px; }
+      .site-nav a { font-size: 13px; }
+      .brand { gap: 12px; }
+      .version { padding-left: 12px; }
+      .mark { width: 48px; height: 26px; }
+      .github-link { padding-inline: 13px; gap: 7px; font-size: 13px; }
+      .hero { min-height: 630px; }
+      .hero-inner { padding-block: 72px 104px; }
+      .hero-art img { object-position: 62% center; }
+      .hero-art::after {
+        background:
+          linear-gradient(90deg, rgba(4, 9, 12, .83), rgba(4, 9, 12, .54) 39%, rgba(4, 9, 12, .05) 80%),
+          linear-gradient(180deg, rgba(4, 9, 12, .23), transparent 60%, rgba(4, 9, 12, .65) 100%);
+      }
+      .hero-copy { width: 62%; }
+      .hero h1 { font-size: clamp(74px, 9vw, 88px); }
+      .hero-description { max-width: 22em; font-size: 18px; }
+      .hero-actions .button { font-size: 14px; padding-inline: 21px; min-height: 50px; }
+      .origin-route { width: 44%; right: 0; bottom: 36px; gap: 8px; }
+      .origin { font-size: 11px; padding-inline: 12px; }
+      .route-line { gap: 5px; }
+      .proof { padding-left: 16px; gap: 11px; }
+      .proof strong { font-size: 14px; }
+      .proof p { font-size: 12px; }
+      .proof > .icon { width: 24px; height: 24px; }
+      .work-grid { grid-template-columns: 1fr; }
+      .mesh-field { min-height: auto; padding-block: 24px; }
+      #mesh-graph { max-width: 640px; }
+      .mesh-caption { min-height: auto; }
+      .command-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .command { padding: 22px; }
+      .command:nth-child(odd) { border-right: 1px solid var(--line); }
+      .command:nth-last-child(-n+2) { border-bottom: 0; }
+      .command.seal-command { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+      .evidence-grid { margin-top: 16px; grid-template-columns: 1fr 1fr; }
+      .receipt-layout { grid-template-columns: 1fr; gap: 36px; }
+      .receipt-copy { padding: 0; }
+      .receipt-copy .section-description { max-width: 600px; }
+      .receipt-steps { margin-top: 26px; }
+      .receipt-steps li { padding-bottom: 14px; }
+      .receipt-tools #rc-download { margin-left: auto; }
+      .directory { gap: 26px; }
+      .registry { padding: 24px; gap: 18px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 28px; }
+      .back-top { grid-column: 1 / -1; }
+    }
+    @media (max-width: 800px) {
+      .header-inner { grid-template-columns: 1fr auto; }
+      .menu-toggle { display: inline-flex; }
+      .site-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        inset-inline: 0;
+        height: auto;
+        max-height: calc(100dvh - var(--header));
+        overflow: auto;
+        padding: 12px var(--gutter) 20px;
+        background: #0b1317;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 20px 45px rgba(0, 0, 0, .3);
+      }
+      .site-nav.is-open { display: block; }
+      .site-nav a {
+        padding: 15px 0;
+        font-size: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .site-nav a:last-child { border-bottom: none; }
+      .site-nav a::after { display: none; }
+      .site-nav a[aria-current] { color: var(--mint); }
+      .proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; }
+      .proof { padding: 23px 20px; gap: 16px; border: 0; }
+      .proof:nth-child(odd) { padding-left: 0; }
+      .proof:nth-child(even) { border-left: 1px solid var(--line); padding-left: 32px; }
+      .proof:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .proof strong { font-size: 16px; }
+      .proof p { font-size: 13px; }
+      .proof > .icon { width: 27px; height: 27px; }
+      .command-panel { display: flex; }
+      .command:nth-child(odd) { border-right: 0; }
+      .command:nth-child(3) { border-bottom: 1px solid var(--line); }
+      .command.seal-command { display: grid; align-items: center; }
+      .section-heading { gap: 24px; }
+      .runtime-note { padding-left: 14px; }
+      .provenance { grid-template-columns: 1fr; gap: 22px; }
+      .provenance article { padding-right: 0; }
+      .provenance p { margin-top: 5px; }
+      .directory { grid-template-columns: 1fr 1fr; gap: 20px 36px; }
+      .directory > div:last-child { grid-column: 1 / -1; }
+      #agent-app {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "header" "chat" "agents" "settings";
+        grid-template-rows: auto;
+      }
+    }
+    @media (max-width: 740px) {
+      :root {
+        --gutter: clamp(20px, 6.1vw, 36px);
+        --header: 66px;
+        --section: 70px;
+        --radius: 15px;
+      }
+      .site-header { background: rgba(6, 11, 14, .91); }
+      .hero { min-height: 0; }
+      .hero-inner {
+        display: block;
+        padding-top: 47px;
+        padding-bottom: clamp(258px, 72vw, 385px);
+      }
+      .hero-copy { width: 100%; }
+      .hero-art { inset: auto 0 0; height: clamp(315px, 91vw, 485px); }
+      .hero-art img { object-position: 89% 52%; }
+      .hero-art::after {
+        background:
+          linear-gradient(180deg, #060b0e 0%, rgba(6, 11, 14, .86) 8%, rgba(6, 11, 14, .29) 24%, transparent 42%, transparent 67%, rgba(5, 11, 14, .69) 100%),
+          linear-gradient(90deg, rgba(5, 11, 14, .12), transparent 40%);
+      }
+      .challenge { font-size: 10px; gap: 9px; letter-spacing: .12em; }
+      .challenge .prize { font-size: 11px; padding-left: 10px; }
+      .challenge .icon { width: 16px; height: 16px; }
+      .hero h1 {
+        margin-block: 22px 20px;
+        font-size: clamp(65px, 14.5vw, 88px);
+        line-height: .975;
+        letter-spacing: -.064em;
+      }
+      .hero-description { font-size: 17px; max-width: 27em; line-height: 1.53; }
+      .hero-actions { margin-top: 26px; gap: 12px; }
+      .hero-actions .button { padding-inline: 21px; min-height: 49px; }
+      .origin-route {
+        width: min(100%, 430px);
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 29px;
+        gap: 10px;
+      }
+      .origin { padding: 9px 13px; min-height: 34px; font-size: 11px; gap: 9px; }
+      .route-line { gap: 7px; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-index { margin-bottom: 14px; }
+      .section-title { font-size: clamp(39px, 7.3vw, 50px); }
+      .section-description { font-size: 16px; margin-top: 15px; }
+      .section-heading .info-pill { margin-top: 19px; }
+      .section-heading > .text-link { margin-top: 18px; }
+      .mesh-field { padding: 14px 7px; }
+      .evidence-grid { grid-template-columns: 1fr; }
+      #wb-output, #wb-trace { min-height: 135px; }
+      .runtime-note { margin-top: 20px; max-width: 100%; padding: 10px 16px; }
+      .registry { align-items: flex-start; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 13px 18px; }
+      .registry .text-link { grid-column: 2; margin: 0; }
+      .registry h3 { font-size: 18px; }
+      .registry-icon { width: 43px; height: 43px; }
+      .registry-icon .icon { width: 21px; height: 21px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 22px; }
+    }
+    @media (max-width: 540px) {
+      .hero-inner { padding-top: 42px; }
+      .hero h1 { font-size: 18vw; }
+      .hero-description { font-size: 16.5px; }
+      .hero-actions { flex-wrap: nowrap; gap: 11px; }
+      .hero-actions .button {
+        flex-shrink: 0;
+        min-height: 48px;
+        padding-inline: 19px;
+        gap: 10px;
+        font-size: 14px;
+      }
+      .hero-actions .primary { gap: 13px; }
+      .hero-actions .play { width: 16px; height: 16px; }
+      .hero-actions .primary .icon { width: 17px; height: 17px; }
+      .proof { gap: 11px; padding: 20px 8px; }
+      .proof:nth-child(even) { padding-left: 17px; padding-right: 0; }
+      .proof > .icon { width: 24px; height: 24px; }
+      .proof strong { font-size: 13.5px; gap: 4px; line-height: 1.35; }
+      .proof strong .icon { width: 12px; height: 12px; }
+      .proof p { font-size: 11.5px; line-height: 1.4; margin-top: 4px; }
+      .panel-heading { padding: 15px 17px; min-height: 57px; gap: 8px; }
+      .panel-title { font-size: 15px; gap: 8px; }
+      .panel-title .icon { width: 17px; height: 17px; }
+      .panel-note { font-size: 10px; }
+      .mesh-field { padding: 15px 3px; background-size: auto, 16px 16px; }
+      .mesh-caption { padding: 15px 17px; font-size: 12px; }
+      #mesh-graph .node-label { font-size: 17px; }
+      #mesh-graph .node-sub { font-size: 13px; }
+      #mesh-graph .terminal-label { font-size: 14px; }
+      .command { padding: 18px 17px; gap: 12px; }
+      .command h3 { font-size: 16px; gap: 7px; }
+      .command .button { min-width: 100px; font-size: 13px; padding: 11px 13px; gap: 7px; }
+      .command .button .icon { width: 14px; height: 14px; }
+      .command .hint { font-size: 12.5px; }
+      .host-row { gap: 8px; }
+      #wb-host { font-size: 16px; }
+      .kpi { font-size: 11px; }
+      .peer-heading { flex-wrap: wrap; gap: 4px 10px; }
+      .peer-heading .kpi { text-align: left; }
+      .seal-command .button { min-width: 106px; }
+      #wb-output { padding: 18px; }
+      #wb-trace { padding-inline: 18px; }
+      #wb-output pre { font-size: 12px; }
+      .provenance { margin-top: 26px; }
+      .receipt-layout { gap: 28px; }
+      .receipt-editor { padding: 15px; }
+      #receipt-json { padding: 14px; height: 220px; font-size: 12.5px; }
+      .receipt-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+      .receipt-tools .button { padding-inline: 9px; min-height: 43px; }
+      .receipt-tools #rc-download { margin-left: 0; }
+      .receipt-disclosure { padding: 15px 17px; font-size: 12.5px; }
+      .verify-badge { font-size: 10px; padding-inline: 8px; }
+      #assistant-status { padding: 15px 17px; }
+      .registry { padding: 19px 17px; gap: 12px; margin-bottom: 23px; }
+      .registry h3 { font-size: 16px; }
+      .registry p { font-size: 13px; }
+      .registry-icon { width: 36px; height: 36px; }
+      .registry-icon .icon { width: 19px; height: 19px; }
+      .directory { grid-template-columns: 1fr; gap: 15px; }
+      .directory h3 { padding-top: 18px; }
+      .link-list a { padding-block: 14px; }
+      .site-footer { padding-block: 37px; }
+      .footer-brand { gap: 15px; }
+      .footer-brand .mark { width: 41px; height: 22px; }
+      .footer-brand strong { font-size: 13px; }
+      dialog.assistant-review dl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      dialog.assistant-review dd { margin-bottom: 10px; }
+    }
+    @media (max-width: 379px) {
+      :root { --gutter: 18px; }
+      .mark { width: 44px; height: 24px; }
+      .version { font-size: 11px; }
+      .github-link { height: 37px; padding-inline: 12px; }
+      .menu-toggle { width: 37px; height: 37px; }
+      .challenge { font-size: 9px; gap: 7px; letter-spacing: .1em; }
+      .challenge .prize { font-size: 10px; padding-left: 8px; }
+      .hero-actions .button { padding-inline: 14px; font-size: 13px; gap: 8px; }
+      .hero-description { font-size: 16px; }
+      .origin { padding-inline: 10px; font-size: 10px; }
+      .proof { gap: 8px; }
+      .proof:nth-child(even) { padding-left: 11px; }
+      .proof > .icon { width: 20px; height: 20px; }
+      .proof strong { font-size: 12px; }
+      .proof p { font-size: 10.5px; }
+      .proof strong .icon { display: none; }
+      .section-title { font-size: 36px; }
+      .panel-heading, .command { padding-inline: 14px; }
+      .command .button { min-width: 90px; padding-inline: 11px; }
+      .command .button .icon { display: none; }
+      .panel-note { font-size: 9px; }
+      .receipt-tools .button { font-size: 12px; }
+      .receipt-tools .button .icon { width: 14px; height: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+    @media print {
+      .site-header, .hero-actions, .origin-route, .menu-toggle, .back-top { display: none; }
+      .hero { margin-top: 0; padding-top: 0; min-height: 0; }
+      .hero-inner, .section { padding-block: 40px; }
+      .panel, .registry, .proof-strip { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to live workbench</a>
+
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="r7" viewBox="0 0 64 32">
+        <path d="M1 2h20.4C28 2 31.5 5.5 31.5 11.1c0 4.7-2.7 7.8-7.4 8.9L32 30h-9.6L11 14.5h9.6c2.1 0 3.3-1.1 3.3-3s-1.2-3-3.3-3H1V2ZM1 12.1h7.6V30H1V12.1ZM33.8 2H63v5.6L45.4 30h-9.6L52.7 8.5H33.8V2Z"/>
+      </symbol>
+      <symbol id="i-github" viewBox="0 0 24 24">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 .7A11.5 11.5 0 0 0 8.36 23.1c.58.1.79-.25.79-.56v-2.16c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.95.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.27-5.23-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.16 1.18a11 11 0 0 1 5.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.24 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/>
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13"/>
+      </symbol>
+      <symbol id="i-down" viewBox="0 0 24 24">
+        <path d="M12 3v17M4.5 12.5 12 20l7.5-7.5"/>
+      </symbol>
+      <symbol id="i-up" viewBox="0 0 24 24">
+        <path d="M12 21V4M4.5 11.5 12 4l7.5 7.5"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7"/>
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24">
+        <path d="M3 8h17m-4-4 4 4-4 4M21 16H4m4-4-4 4 4 4"/>
+      </symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24">
+        <path d="M4 8h16M4 16h16"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m5 5 14 14M19 5 5 19"/>
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M7 3h10v5c0 4.6-2.1 7-5 7s-5-2.4-5-7V3ZM7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5m-4 3v5m-4 1h8"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6.5 4.6a1.3 1.3 0 0 1 2-1.1l12 7.4a1.3 1.3 0 0 1 0 2.2l-12 7.4a1.3 1.3 0 0 1-2-1.1Z"/>
+      </symbol>
+      <symbol id="i-merge" viewBox="0 0 24 24">
+        <circle cx="6" cy="5" r="2.5"/>
+        <circle cx="6" cy="19" r="2.5"/>
+        <circle cx="18" cy="12" r="2.5"/>
+        <path d="M6 7.5v9m0-9c0 3.5 2.5 4.5 6 4.5h3.5"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="m12 2 8 3v6c0 5-3.2 8.4-8 11-4.8-2.6-8-6-8-11V5l8-3Z"/>
+        <path d="m8.5 11.8 2.4 2.4 4.8-5"/>
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/>
+        <ellipse cx="12" cy="12" rx="4.2" ry="9.5"/>
+        <path d="M2.5 12h19M4.6 6.5c4 1.6 10.8 1.6 14.8 0M4.6 17.5c4-1.6 10.8-1.6 14.8 0"/>
+      </symbol>
+      <symbol id="i-fingerprint" viewBox="0 0 24 24">
+        <path d="M4.8 5.7A10 10 0 0 1 20 7m-17 4a9.5 9.5 0 0 0 .1 3.6M6 19c1-1.8 1.3-4.1 1.2-6.6a4.8 4.8 0 0 1 9.6-.5c.4 4.7-.6 8-1.2 9.1M9.6 21.5c1.1-3 1.8-5.3 1.6-9.1a.8.8 0 1 1 1.6 0c.2 2.5 0 4.9-.6 7.3M4.2 9a8 8 0 0 1 15.5 2.8c.1 2.1.1 4.2-.3 6.2"/>
+      </symbol>
+      <symbol id="i-mesh" viewBox="0 0 24 24">
+        <path d="m12 2 8.5 5v10L12 22l-8.5-5V7L12 2Zm0 0v10m8.5 5L12 12l-8.5 5M3.5 7l8.5 5 8.5-5M12 12v10"/>
+      </symbol>
+      <symbol id="i-vault" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="11" cy="12" r="4"/>
+        <path d="M11 6v2m0 8v2m-6-6h2m8 0h2m2-5v10"/>
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="1.6"/>
+        <path d="M12 12 21 3M17.5 4A9.5 9.5 0 1 0 20 6.5M14.8 7.4a5.4 5.4 0 1 0 1.8 1.8"/>
+      </symbol>
+      <symbol id="i-delegate" viewBox="0 0 24 24">
+        <path d="M3 7h16m-5-5 5 5-5 5M21 17H5m5 5-5-5 5-5"/>
+      </symbol>
+      <symbol id="i-browser" viewBox="0 0 24 24">
+        <rect x="2.5" y="4" width="19" height="16" rx="2.5"/>
+        <path d="M2.5 9h19M6 6.5h.1m2.4 0h.1"/>
+      </symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24">
+        <path d="M5 3v18l3.5-2 3.5 2 3.5-2 3.5 2V3l-3.5 2L12 3 8.5 5 5 3Z"/>
+        <path d="M9 9h6m-6 4h6m-6 3h3"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="10" width="16" height="12" rx="2.5"/>
+        <path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+      </symbol>
+      <symbol id="i-key" viewBox="0 0 24 24">
+        <circle cx="8" cy="15" r="5"/>
+        <path d="m11.5 11.5 9-9m-4 4 3 3M14 9l2 2M6 16.5h.1"/>
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="2.5" y="4" width="19" height="16" rx="2.5"/>
+        <path d="m6.5 9 3.5 3-3.5 3m6 0h5"/>
+      </symbol>
+      <symbol id="i-trace" viewBox="0 0 24 24">
+        <circle cx="5" cy="5" r="2"/>
+        <circle cx="5" cy="19" r="2"/>
+        <path d="M5 7v10m5-12h10m-10 7h10m-10 7h10"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M12 11v5m0-9h.01"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="m7.8 12 2.8 2.8 5.8-6"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/>
+      </symbol>
+      <symbol id="i-restore" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18"/>
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="m4 16 12.5-12.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 20l-5 1 1-5Zm10-10 4 4"/>
+      </symbol>
+      <symbol id="i-code" viewBox="0 0 24 24">
+        <path d="m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/>
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24">
+        <path d="m12 2 10 5.5L12 13 2 7.5 12 2ZM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview" aria-label="R7 Agentic Trust Mesh, version 1.1.0">
+        <svg class="mark" aria-hidden="true"><use href="#r7"/></svg>
+        <span class="version">v1.1.0</span>
+      </a>
+      <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+        <a href="#overview" aria-current="page">Overview</a>
+        <a href="#workbench">Workbench</a>
+        <a href="#receipts">Receipts</a>
+        <a href="#assistant">Runtime</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <div class="header-tools">
+        <a class="github-link" href="https://github.com/R7lab/r7-agentic-web" target="_blank" rel="noopener noreferrer">
+          <svg class="github-icon" aria-hidden="true"><use href="#i-github"/></svg>
+          GitHub
+          <svg class="icon tiny" aria-hidden="true"><use href="#i-external"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon menu-icon" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon close-icon" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true">
+        <img src="/agentic/hero-v2.jpg" width="1600" height="900" alt="" fetchpriority="high">
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <a class="challenge" href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-trophy"/></svg>
+            <span>Open Agentic Web Challenge</span>
+            <span class="prize">$10,000</span>
+          </a>
+          <h1 id="hero-title">
+            <span class="sr-only">R7 </span>
+            <span class="title-line">Agentic</span>
+            <span class="title-line">Trust Mesh</span>
+          </h1>
+          <p class="hero-description">Trace agent calls across two live origins and verify the evidence locally with SHA-256. No API key required.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#workbench">
+              Open workbench
+              <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+            </a>
+            <a class="button secondary" href="https://raw.githubusercontent.com/R7lab/r7-agentic-web/main/assets/agentic-mesh-demo.gif" target="_blank" rel="noopener noreferrer" aria-label="Watch the recorded mesh flow demo in a new tab">
+              <svg class="icon play" aria-hidden="true"><use href="#i-play"/></svg>
+              Watch demo
+            </a>
+          </div>
         </div>
-        <h1>R7 Agentic Trust Mesh</h1>
-        <p class="hero-sub">
-          <strong>Pre-payment merchant trust check</strong> across two live HTTPS origins. Inspect Stellar Protocol 30 Testnet
-          <code>AgentVault</code> spending safeguards, review VisionPsy impersonation <em>benchmark evidence</em>, delegate a
-          hostname-only TLS 1.3 ML-KEM probe to <code>pqc.r7ai.xyz</code> exclusively through <code>peer_delegator</code>
-          after explicit consent, and verify a downloadable canonical SHA-256 receipt in your browser.
-        </p>
-        <div class="hero-links">
-          <a href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
-          <a href="./r7_trust_mesh.network.json" target="_blank" rel="noopener">r7_trust_mesh.network.json</a>
-          <a href="./links.json" target="_blank" rel="noopener">links.json</a>
-          <a href="./bridge/action-bridge.html" target="_blank" rel="noopener">action-bridge.html</a>
-          <a href="https://r7ai.xyz/orbit/" target="_blank" rel="noopener">Stellar Orbit Arena</a>
-          <a href="https://r7ai.xyz/visionpsy/" target="_blank" rel="noopener">VisionPsy</a>
+        <div class="origin-route" aria-label="The two HTTPS origins">
+          <a class="origin" href="https://r7ai.xyz/agentic/" target="_blank" rel="noopener noreferrer" aria-label="Coordinator at r7ai.xyz">
+            <span class="signal" aria-hidden="true"></span>
+            r7ai.xyz
+          </a>
+          <span class="route-line" aria-hidden="true">
+            <svg class="icon"><use href="#i-swap"/></svg>
+          </span>
+          <a class="origin" href="https://pqc.r7ai.xyz/agentic/" target="_blank" rel="noopener noreferrer" aria-label="TLS 1.3 ML-KEM peer at pqc.r7ai.xyz">
+            <span class="signal" aria-hidden="true"></span>
+            pqc.r7ai.xyz
+          </a>
         </div>
       </div>
-    </header>
+    </section>
 
-    <main class="container">
-      <section class="panel mesh-panel" aria-labelledby="mesh-heading">
-        <div class="panel-head">
+    <aside class="proof-strip" aria-label="Project evidence and scope">
+      <div class="wrap proof-grid">
+        <a class="proof" href="https://github.com/cognizant-ai-labs/agentic-web/pull/485" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-merge"/></svg>
           <div>
-            <h2 id="mesh-heading">Pre-Payment Merchant Trust Check</h2>
-            <p class="panel-sub">Zero API key required — run all 4 steps below. Peer requests route solely through <code>peer_delegator</code> with strict <code>{host}</code> minimization (&le;140 chars).</p>
+            <strong>Registry PR #485 <svg class="icon tiny" aria-hidden="true"><use href="#i-external"/></svg></strong>
+            <p>Merged Dec 29, 2026</p>
           </div>
-          <span class="sly-pill">sly_data outbound: [probe_host] only (deny-by-default)</span>
+        </a>
+        <a class="proof" href="https://github.com/R7lab/r7-agentic-web/blob/main/CONFORMANCE.md" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div>
+            <strong>12/12 E2E passed <svg class="icon tiny" aria-hidden="true"><use href="#i-external"/></svg></strong>
+            <p>Security test suite</p>
+          </div>
+        </a>
+        <a class="proof" href="#origins">
+          <svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg>
+          <div>
+            <strong>2 HTTPS origins</strong>
+            <p>Same hosting IP</p>
+          </div>
+        </a>
+        <a class="proof" href="#receipts">
+          <svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>
+          <div>
+            <strong>SHA-256 receipts</strong>
+            <p>Local · Unsigned</p>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <section class="section" id="workbench" aria-labelledby="workbench-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">01 / Live evidence</p>
+            <h2 class="section-title" id="workbench-title">Live workbench</h2>
+            <p class="section-description">Run a check, follow its route, then seal the results in your browser. Each source is labeled by provenance.</p>
+          </div>
+          <span class="info-pill">
+            <svg class="icon small" aria-hidden="true"><use href="#i-key"/></svg>
+            No API key required
+          </span>
         </div>
 
-        <svg id="mesh-graph" viewBox="0 0 960 250" role="img" aria-label="R7 Agentic Trust Mesh topology graph routing peer calls strictly through peer_delegator">
-          <defs>
-            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"></path>
-            </marker>
-            <marker id="arrow-active" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#14b8a6"></path>
-            </marker>
-          </defs>
-
-          <line class="mesh-edge" data-edge="mcp" x1="230" y1="108" x2="345" y2="54" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="visionpsy" x1="230" y1="142" x2="345" y2="196" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="delegate" x1="230" y1="125" x2="545" y2="125" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="peer" x1="705" y1="125" x2="755" y2="125" marker-end="url(#arrow)"></line>
-          <line class="mesh-edge" data-edge="local" x1="128" y1="162" x2="128" y2="210"></line>
-          <line class="mesh-edge" data-edge="seal" x1="128" y1="88" x2="128" y2="40"></line>
-
-          <text class="edge-label" x="262" y="68">same-origin MCP</text>
-          <text class="edge-label" x="256" y="190">benchmark JSON</text>
-          <text class="edge-label" x="380" y="114">host only &le;140c</text>
-          <text class="edge-label edge-consent" x="710" y="106">consent</text>
-
-          <g class="mesh-node node-primary" data-node="trust_coordinator">
-            <rect x="26" y="88" width="204" height="74" rx="14"></rect>
-            <text class="node-title" x="128" y="118">trust_coordinator</text>
-            <text class="node-sub" x="128" y="137">No direct peer route</text>
-            <text class="node-tag" x="128" y="152">Unsigned SHA-256 Receipt</text>
-          </g>
-
-          <g class="mesh-node" data-node="stellar_vault_auditor">
-            <rect x="345" y="18" width="192" height="68" rx="14"></rect>
-            <text class="node-title" x="441" y="45">stellar_vault_auditor</text>
-            <text class="node-sub" x="441" y="63">/orbit/mcp · Testnet Demo</text>
-            <text class="node-tag" x="441" y="77">Caps · ML-DSA-44 guard</text>
-          </g>
-
-          <g class="mesh-node" data-node="visionpsy_safety_agent">
-            <rect x="345" y="164" width="192" height="68" rx="14"></rect>
-            <text class="node-title" x="441" y="191">visionpsy_safety_agent</text>
-            <text class="node-sub" x="441" y="209">/visionpsy/data.json</text>
-            <text class="node-tag" x="441" y="223">Benchmark only (28 cases)</text>
-          </g>
-
-          <g class="mesh-node node-guard" data-node="peer_delegator">
-            <rect x="545" y="88" width="160" height="74" rx="14"></rect>
-            <text class="node-title" x="625" y="117">peer_delegator</text>
-            <text class="node-sub" x="625" y="136">Sole peer gateway</text>
-            <text class="node-tag" x="625" y="151">sly_data: [probe_host]</text>
-          </g>
-
-          <g class="mesh-node node-peer" data-node="pqc_radar_peer">
-            <rect x="755" y="82" width="184" height="86" rx="14"></rect>
-            <text class="node-title" x="847" y="110">pqc_radar_peer</text>
-            <text class="node-sub" x="847" y="129">pqc.r7ai.xyz/agentic/</text>
-            <text class="node-tag" x="847" y="146">TLS 1.3 ML-KEM probe</text>
-            <text class="node-tag" x="847" y="160">Outbound: {host} only</text>
-          </g>
-        </svg>
-
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <span class="kpi-label">1 · Vault Safeguards (Testnet Demo)</span>
-            <strong id="kpi-vault">Ready to check</strong>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">2 · VisionPsy (Benchmark Only)</span>
-            <strong id="kpi-vision">Not a merchant scan</strong>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">3 · Peer TLS (pqc.r7ai.xyz)</span>
-            <strong id="kpi-peer">Consent required</strong>
-          </div>
-          <div class="kpi-card">
-            <span class="kpi-label">4 · Unsigned Local Receipt</span>
-            <strong id="kpi-receipt">0 sealed</strong>
-          </div>
-        </div>
-
-        <div class="wb-controls">
-          <label class="host-label" for="wb-host">
-            Merchant Hostname (&le;140 chars, host only)
-            <input id="wb-host" type="text" value="stellar.org" maxlength="140" placeholder="stellar.org" autocomplete="off">
-          </label>
-          <button id="wb-vault" type="button" class="btn btn-secondary">1. Check Vault Safeguards</button>
-          <button id="wb-vision" type="button" class="btn btn-secondary">2. Load VisionPsy Benchmark</button>
-          <button id="wb-peer" type="button" class="btn btn-primary">3. Verify Merchant TLS (Consent Gate)</button>
-          <button id="wb-seal" type="button" class="btn btn-warn">4. Seal Canonical Receipt</button>
-        </div>
-
-        <div class="wb-split">
-          <div id="wb-output" class="wb-output" aria-live="polite">
-            <div class="wb-out-title">Live Evidence Output</div>
-            <pre>Run Steps 1–4 for a complete pre-payment merchant trust check (zero API key required).
-• Step 1 reads live Stellar Protocol 30 Testnet AgentVault spending safeguards (/orbit/api/status &amp; /orbit/mcp).
-• Step 2 loads static VisionPsy benchmark evidence (28 fixtures — explicitly distinct from a live merchant scan).
-• Step 3 opens an explicit Consent Dialog showing outbound data = {host} only before contacting https://pqc.r7ai.xyz.
-• Step 4 computes an unsigned local canonical SHA-256 receipt with downloadable JSON, verifier &amp; 1-byte tamper test.</pre>
-          </div>
-          <div class="wb-trace-box">
-            <div class="wb-out-title">Execution &amp; Privacy Trace</div>
-            <ul id="wb-trace" class="trace-list"></ul>
-          </div>
-        </div>
-
-        <div id="receipt-lab" class="receipt-lab" aria-labelledby="receipt-lab-heading">
-          <div class="receipt-lab-head">
-            <div>
-              <h3 id="receipt-lab-heading">Canonical Receipt Verifier &amp; Tamper Test</h3>
-              <p class="panel-sub">Unsigned local Web Crypto <code>SHA-256</code> over recursive key-sorted compact JSON. Not signed or anchored on-chain unless explicitly submitted to an external signer/anchor.</p>
+        <div class="work-grid">
+          <figure class="panel mesh-panel" aria-labelledby="mesh-heading">
+            <div class="panel-heading">
+              <h3 class="panel-title" id="mesh-heading">
+                <svg class="icon" aria-hidden="true"><use href="#i-mesh"/></svg>
+                Trust mesh
+              </h3>
+              <span class="panel-note">5 agents · 2 origins</span>
             </div>
-            <span id="receipt-status-badge" class="verify-badge verify-idle">Awaiting sealed receipt</span>
+            <div class="mesh-field">
+              <svg id="mesh-graph" viewBox="0 0 560 358" xmlns="http://www.w3.org/2000/svg" role="group" aria-labelledby="graph-title graph-description">
+                <title id="graph-title">Agent request topology</title>
+                <desc id="graph-description">Select an agent to inspect its role. The coordinator routes requests to the Stellar vault auditor, VisionPsy safety agent and peer delegator. A consent boundary separates the delegator from the PQC Radar peer. Receipts stay in your browser.</desc>
+
+                <rect class="boundary" x="308" y="238" width="234" height="107" rx="20"/>
+                <path data-edge="mcp" d="M224 140v-12q0-15-15-15h-59q-15 0-15-15v-3"/>
+                <path data-edge="visionpsy" d="M336 140v-12q0-15 15-15h59q15 0 15-15v-3"/>
+                <path data-edge="delegate" d="M224 216v13q0 15-15 15h-59q-15 0-15 15v3"/>
+                <path data-edge="peer" d="M236 296h88"/>
+                <path data-edge="local" d="M97 178h69"/>
+                <path data-edge="seal" d="M394 178h69"/>
+
+                <g aria-hidden="true">
+                  <circle class="terminal" cx="74" cy="178" r="23"/>
+                  <use href="#i-browser" class="node-symbol" x="63" y="167" width="22" height="22"/>
+                  <text class="terminal-label" x="74" y="220">Browser</text>
+                  <circle class="terminal" cx="486" cy="178" r="23"/>
+                  <use href="#i-fingerprint" class="node-symbol" x="474" y="166" width="24" height="24"/>
+                  <text class="terminal-label" x="486" y="220">Receipt</text>
+                </g>
+
+                <g data-node="stellar_vault_auditor" transform="translate(135 61)" tabindex="0" role="button" aria-pressed="false" aria-label="Stellar vault auditor, inspect role" data-description="The Stellar vault auditor reads live AgentVault evidence from the Stellar Protocol 30 Testnet through Orbit MCP.">
+                  <title>Stellar vault auditor</title>
+                  <rect class="node-box" x="-101" y="-34" width="202" height="68" rx="13"/>
+                  <use href="#i-vault" class="node-symbol" x="-84" y="-13" width="26" height="26"/>
+                  <text class="node-label" x="-46" y="-3">Stellar vault</text>
+                  <text class="node-sub" x="-46" y="17">Live testnet</text>
+                </g>
+                <g data-node="visionpsy_safety_agent" transform="translate(425 61)" tabindex="0" role="button" aria-pressed="false" aria-label="VisionPsy safety agent, inspect role" data-description="The VisionPsy safety agent reads 28 static benchmark fixtures. It does not scan a merchant or fetch a live storefront.">
+                  <title>VisionPsy safety agent</title>
+                  <rect class="node-box" x="-101" y="-34" width="202" height="68" rx="13"/>
+                  <use href="#i-eye" class="node-symbol" x="-84" y="-13" width="26" height="26"/>
+                  <text class="node-label" x="-46" y="-3">VisionPsy</text>
+                  <text class="node-sub" x="-46" y="17">28 fixtures</text>
+                </g>
+                <g data-node="trust_coordinator" transform="translate(280 178)" tabindex="0" role="button" aria-pressed="true" aria-label="Trust coordinator, inspect role" data-description="The coordinator routes checks and collects evidence. Select another agent to inspect its role, or run a check to follow the route.">
+                  <title>Trust coordinator</title>
+                  <rect class="node-box" x="-114" y="-38" width="228" height="76" rx="15"/>
+                  <use href="#i-mesh" class="node-symbol" x="-94" y="-15" width="30" height="30"/>
+                  <text class="node-label" x="-50" y="-3">Coordinator</text>
+                  <text class="node-sub" x="-50" y="18">r7ai.xyz</text>
+                </g>
+                <g data-node="peer_delegator" transform="translate(135 296)" tabindex="0" role="button" aria-pressed="false" aria-label="Peer delegator, inspect role" data-description="The peer delegator accepts only a hostname of up to 140 characters. It asks for explicit consent before sharing the probe_host field with the peer.">
+                  <title>Peer delegator</title>
+                  <rect class="node-box" x="-101" y="-34" width="202" height="68" rx="13"/>
+                  <use href="#i-delegate" class="node-symbol" x="-84" y="-13" width="26" height="26"/>
+                  <text class="node-label" x="-46" y="-3">Delegator</text>
+                  <text class="node-sub" x="-46" y="17">Hostname only</text>
+                </g>
+                <g data-node="pqc_radar_peer" transform="translate(425 296)" tabindex="0" role="button" aria-pressed="false" aria-label="PQC Radar peer, inspect role" data-description="PQC Radar is an independent HTTPS origin on the same hosting IP. It performs a live TLS 1.3 ML-KEM probe for the approved hostname.">
+                  <title>PQC Radar peer</title>
+                  <rect class="node-box" x="-101" y="-34" width="202" height="68" rx="13"/>
+                  <use href="#i-radar" class="node-symbol" x="-84" y="-13" width="26" height="26"/>
+                  <text class="node-label" x="-46" y="-3">PQC Radar</text>
+                  <text class="node-sub" x="-46" y="17">pqc.r7ai.xyz</text>
+                </g>
+              </svg>
+            </div>
+            <figcaption class="mesh-caption">
+              <svg class="icon small" aria-hidden="true"><use href="#i-info"/></svg>
+              <span id="mesh-caption" aria-live="polite">The coordinator routes checks and collects evidence. Select another agent to inspect its role, or run a check to follow the route.</span>
+            </figcaption>
+          </figure>
+
+          <div class="panel command-panel" aria-label="Zero-key checks">
+            <div class="command">
+              <div>
+                <h3>AgentVault <span class="tag live">Live</span></h3>
+                <p class="hint">Stellar Protocol 30 Testnet</p>
+                <span class="kpi" id="kpi-vault" aria-live="polite">No audit yet</span>
+              </div>
+              <button class="button" type="button" id="wb-vault">
+                Audit vault
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+
+            <div class="command">
+              <div>
+                <h3>VisionPsy <span class="tag fixture">Static</span></h3>
+                <p class="hint">28 benchmark fixtures</p>
+                <span class="kpi" id="kpi-vision" aria-live="polite">No review yet</span>
+              </div>
+              <button class="button" type="button" id="wb-vision">
+                Run review
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </button>
+            </div>
+
+            <div class="command peer-command">
+              <div class="peer-heading">
+                <h3>PQC Radar <span class="tag live">Live</span></h3>
+                <span class="kpi" id="kpi-peer" aria-live="polite">No probe yet</span>
+              </div>
+              <p class="hint">TLS 1.3 · ML-KEM peer</p>
+              <div class="host-row">
+                <div class="host-field">
+                  <label for="wb-host">Hostname</label>
+                  <input id="wb-host" type="text" value="stellar.org" maxlength="140" inputmode="url" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="host-disclosure">
+                </div>
+                <button class="button" type="button" id="wb-peer">
+                  Probe peer
+                  <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+                </button>
+              </div>
+              <p class="consent-note" id="host-disclosure">
+                <svg class="icon tiny" aria-hidden="true"><use href="#i-lock"/></svg>
+                <span>Only the hostname is shared, after your approval. Maximum 140 characters.</span>
+              </p>
+            </div>
+
+            <div class="command seal-command">
+              <div>
+                <h3>Local receipt</h3>
+                <p class="hint">Unsigned Web Crypto digest</p>
+                <span class="kpi" id="kpi-receipt" aria-live="polite">No receipt yet</span>
+              </div>
+              <button class="button primary" type="button" id="wb-seal">
+                Seal receipt
+                <svg class="icon" aria-hidden="true"><use href="#i-fingerprint"/></svg>
+              </button>
+            </div>
           </div>
+        </div>
 
-          <div class="receipt-actions">
-            <button id="rc-download" type="button" class="btn btn-secondary" disabled>Download Canonical Receipt JSON</button>
-            <button id="rc-verify" type="button" class="btn btn-primary" disabled>Verify SHA-256 (Web Crypto)</button>
-            <button id="rc-tamper" type="button" class="btn btn-danger" disabled>Tamper Test (Flip 1 Byte)</button>
-            <button id="rc-restore" type="button" class="btn btn-secondary" disabled>Restore Original</button>
+        <div class="evidence-grid">
+          <section class="panel output-panel" aria-labelledby="output-heading">
+            <div class="panel-heading">
+              <h3 class="panel-title" id="output-heading">
+                <svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg>
+                Evidence
+              </h3>
+              <span class="panel-note">Latest response</span>
+            </div>
+            <div id="wb-output" role="status" aria-live="polite" aria-atomic="true">
+              <div class="wb-out-title">Awaiting first check</div>
+              <pre>Choose a check above to inspect its response.</pre>
+            </div>
+          </section>
+          <section class="panel trace-panel" aria-labelledby="trace-heading">
+            <div class="panel-heading">
+              <h3 class="panel-title" id="trace-heading">
+                <svg class="icon" aria-hidden="true"><use href="#i-trace"/></svg>
+                Event trace
+              </h3>
+              <span class="panel-note">This session</span>
+            </div>
+            <ul id="wb-trace" role="log" aria-live="polite" aria-relevant="additions"></ul>
+          </section>
+        </div>
+
+        <div class="provenance" id="origins">
+          <article>
+            <h3>
+              <svg class="icon small" aria-hidden="true"><use href="#i-globe"/></svg>
+              Two distinct HTTPS origins
+            </h3>
+            <p>The <a href="https://r7ai.xyz/agentic/">coordinator</a> and the independent <a href="https://pqc.r7ai.xyz/agentic/" target="_blank" rel="noopener noreferrer">TLS peer</a> share one hosting IP. Their hostnames establish separate browser origins.</p>
+          </article>
+          <article>
+            <h3>
+              <svg class="icon small" aria-hidden="true"><use href="#i-lock"/></svg>
+              A narrow consent boundary
+            </h3>
+            <p><code>peer_delegator</code> enforces hostname-only input. The <code>sly_data</code> outbound allowlist contains only <code>[probe_host]</code>. Cross-origin calls require explicit approval.</p>
+          </article>
+          <article>
+            <h3>
+              <svg class="icon small" aria-hidden="true"><use href="#i-layers"/></svg>
+              Live and static sources
+            </h3>
+            <p><a href="https://r7ai.xyz/orbit/" target="_blank" rel="noopener noreferrer">Orbit</a> supplies live Testnet data. <a href="https://r7ai.xyz/visionpsy/" target="_blank" rel="noopener noreferrer">VisionPsy</a> uses 28 static benchmark fixtures. No live merchant scan takes place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="receipts" aria-labelledby="receipt-title">
+      <div class="wrap receipt-layout">
+        <div class="receipt-copy">
+          <p class="section-index">02 / Integrity</p>
+          <h2 class="section-title" id="receipt-title">Verify a receipt</h2>
+          <p class="section-description">See what changes when the evidence changes. The browser uses Web Crypto to compute and compare SHA-256 digests.</p>
+          <ol class="receipt-steps">
+            <li><strong>Seal a run.</strong> Review the evidence in the workbench and confirm the local seal.</li>
+            <li><strong>Verify the digest.</strong> Recompute it against the receipt contents.</li>
+            <li><strong>Test a change.</strong> Tamper with the receipt, verify again, then restore the original.</li>
+          </ol>
+          <a class="text-link" href="#workbench">
+            Return to workbench
+            <svg class="icon small" aria-hidden="true"><use href="#i-up"/></svg>
+          </a>
+        </div>
+
+        <div class="panel receipt-panel">
+          <div class="panel-heading">
+            <h3 class="panel-title">
+              <svg class="icon" aria-hidden="true"><use href="#i-receipt"/></svg>
+              Receipt JSON
+            </h3>
+            <span id="receipt-status-badge" class="verify-badge verify-idle" role="status" aria-live="polite">Awaiting receipt</span>
           </div>
-
-          <textarea id="receipt-json" class="receipt-textarea" rows="8" spellcheck="false" aria-label="Canonical receipt JSON envelope" placeholder="Seal a receipt in Step 4 (or paste a downloaded r7-agentic-trust-receipt/v1 JSON envelope here) to verify its SHA-256 digest in your browser."></textarea>
-
-          <div id="receipt-verify-result" class="verify-result" aria-live="polite">No verification run yet.</div>
+          <div class="receipt-editor">
+            <label class="sr-only" for="receipt-json">Receipt JSON for local verification</label>
+            <textarea id="receipt-json" rows="12" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Seal a run in the workbench to inspect its receipt here." aria-describedby="receipt-limit"></textarea>
+            <div class="receipt-tools">
+              <button type="button" class="button primary" id="rc-verify" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                Verify digest
+              </button>
+              <button type="button" class="button" id="rc-tamper" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-edit"/></svg>
+                Tamper
+              </button>
+              <button type="button" class="button" id="rc-restore" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-restore"/></svg>
+                Restore
+              </button>
+              <button type="button" class="button" id="rc-download" disabled>
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Download
+              </button>
+            </div>
+            <div id="receipt-verify-result" class="verify-result" role="status" aria-live="polite"></div>
+          </div>
+          <div class="receipt-disclosure" id="receipt-limit">
+            <svg class="icon small" aria-hidden="true"><use href="#i-info"/></svg>
+            <p>Seals are unsigned local SHA-256 digests. A match confirms consistency with the stored digest. It cannot establish who created the receipt. Signing or on-chain anchoring requires a separate external submission.</p>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="assistant" class="assistant-shell" aria-labelledby="assistant-heading">
-        <div class="assistant-intro">
-          <h2 id="assistant-heading">Interactive Multi-Agent Runtime (BYOK · Reference nsDeploy)</h2>
-          <p>
-            Run the published <code>r7_trust_mesh.network.json</code> directly in your browser using any supported provider key
-            (Otari, OpenRouter, OpenAI, Gemini, Anthropic, Groq, Mistral, DeepSeek). Visitor API keys are sent <strong>only</strong> to
-            your chosen model router (e.g. <code>api.otari.ai</code>, OpenRouter, OpenAI) and <strong>never</strong> touch peer origins
-            (<code>pqc.r7ai.xyz</code>) or MCP servers (<code>/orbit/mcp</code>).
-          </p>
-          <p id="assistant-status" class="assistant-status" role="status">Connecting the browser runtime…</p>
+    <section class="section" id="assistant" aria-labelledby="assistant-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">03 / Bring your own key</p>
+            <h2 class="section-title" id="assistant-title">Reference runtime</h2>
+            <p class="section-description">Explore the mesh through a model of your choice. Configure your router and API key in the embedded runtime.</p>
+          </div>
+          <div class="runtime-note">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <p>Your BYOK key goes only to your chosen model router. Peer origins and MCP servers never receive it.</p>
+          </div>
         </div>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-panels">
+        <div class="runtime-frame">
+          <p id="assistant-status" role="status" aria-live="polite">Loading the reference runtime…</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
             <div data-ns-slot="chat"></div>
             <div data-ns-slot="agents"></div>
+            <div data-ns-slot="settings"></div>
           </div>
-          <div data-ns-slot="settings"></div>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <span>R7 Agentic Trust Mesh v1.1.0 · Distinct browser origins (r7ai.xyz &amp; pqc.r7ai.xyz, same hosting IP) · MIT License (runtime Apache-2.0) · Open Agentic Web Challenge</span>
       </div>
-    </footer>
-  </body>
+    </section>
+
+    <section class="section" id="resources" aria-labelledby="resources-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div>
+            <p class="section-index">04 / Open protocols</p>
+            <h2 class="section-title" id="resources-title">Source &amp; discovery</h2>
+            <p class="section-description">Inspect the implementation, review the security tests and discover the machine-readable interfaces on each origin.</p>
+          </div>
+          <a class="text-link" href="https://github.com/R7lab/r7-agentic-web" target="_blank" rel="noopener noreferrer">
+            View repository
+            <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>
+
+        <article class="registry">
+          <div class="registry-icon">
+            <svg class="icon" aria-hidden="true"><use href="#i-merge"/></svg>
+          </div>
+          <div>
+            <h3>Merged into the official Agentic Web registry</h3>
+            <p>On <time datetime="2026-12-29">Dec 29, 2026</time>, <code>cognizant-ai-labs/agentic-web</code> merged the R7 listing into <code>docs/agentic_websites.md</code>.</p>
+          </div>
+          <a class="text-link" href="https://github.com/cognizant-ai-labs/agentic-web/pull/485" target="_blank" rel="noopener noreferrer">
+            Review PR #485
+            <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </article>
+
+        <div class="directory">
+          <div>
+            <h3>
+              <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+              Project
+            </h3>
+            <ul class="link-list">
+              <li>
+                <a href="https://github.com/R7lab/r7-agentic-web" target="_blank" rel="noopener noreferrer">
+                  <span>R7lab/r7-agentic-web<small>MIT · Runtime Apache-2.0</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/R7lab/r7-agentic-web/blob/main/CONFORMANCE.md" target="_blank" rel="noopener noreferrer">
+                  <span>Conformance report<small>12/12 security E2E tests passed</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://cognizant-agenticweb.devpost.com/" target="_blank" rel="noopener noreferrer">
+                  <span>Open Agentic Web Challenge<small>$10,000 · Devpost</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://raw.githubusercontent.com/R7lab/r7-agentic-web/main/assets/agentic-mesh-demo.gif" target="_blank" rel="noopener noreferrer">
+                  <span>Recorded flow<small>Animated GIF · Demo capture</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li class="group-label">Sister demos</li>
+              <li>
+                <a href="https://r7ai.xyz/orbit/" target="_blank" rel="noopener noreferrer">
+                  <span>Orbit AgentVault<small>Stellar Protocol 30 Testnet</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://r7ai.xyz/visionpsy/" target="_blank" rel="noopener noreferrer">
+                  <span>VisionPsy<small>28 static benchmark cases</small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>
+              <svg class="icon" aria-hidden="true"><use href="#i-mesh"/></svg>
+              Coordinator
+            </h3>
+            <ul class="link-list">
+              <li>
+                <a href="https://r7ai.xyz/agentic/" target="_blank" rel="noopener noreferrer">
+                  <span>Coordinator origin<small><code>r7ai.xyz/agentic/</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="./agent-manifest.json" target="_blank" rel="noopener">
+                  <code>agent-manifest.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="./r7_trust_mesh.network.json" target="_blank" rel="noopener">
+                  <code>r7_trust_mesh.network.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="./links.json" target="_blank" rel="noopener">
+                  <code>links.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="./bridge/action-bridge.html" target="_blank" rel="noopener">
+                  <span>Action bridge<small><code>bridge/action-bridge.html</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li class="group-label">Well-known discovery</li>
+              <li>
+                <a href="/.well-known/agent-card.json" target="_blank" rel="noopener">
+                  <code>/.well-known/agent-card.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="/.well-known/agent.json" target="_blank" rel="noopener">
+                  <code>/.well-known/agent.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="/.well-known/mcp/server-card.json" target="_blank" rel="noopener">
+                  <code>/.well-known/mcp/server-card.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>
+              <svg class="icon" aria-hidden="true"><use href="#i-radar"/></svg>
+              Peer &amp; endpoints
+            </h3>
+            <ul class="link-list">
+              <li>
+                <a href="https://pqc.r7ai.xyz/agentic/" target="_blank" rel="noopener noreferrer">
+                  <span>PQC Radar peer<small><code>pqc.r7ai.xyz/agentic/</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://pqc.r7ai.xyz/agentic/agent-manifest.json" target="_blank" rel="noopener noreferrer">
+                  <code>agent-manifest.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://pqc.r7ai.xyz/agentic/pqc_radar_peer.network.json" target="_blank" rel="noopener noreferrer">
+                  <code>pqc_radar_peer.network.json</code>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://pqc.r7ai.xyz/api/probe?host=stellar.org" target="_blank" rel="noopener noreferrer">
+                  <span>Open a live TLS probe<small><code>/api/probe?host=stellar.org</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li class="group-label">Coordinator services</li>
+              <li>
+                <a href="https://r7ai.xyz/orbit/api/status" target="_blank" rel="noopener noreferrer">
+                  <span>Live vault status<small><code>/orbit/api/status</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://r7ai.xyz/orbit/mcp" target="_blank" rel="noopener noreferrer">
+                  <span>Orbit MCP · CORS enabled<small><code>/orbit/mcp</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+              <li>
+                <a href="https://r7ai.xyz/visionpsy/data.json" target="_blank" rel="noopener noreferrer">
+                  <span>VisionPsy static fixtures<small><code>/visionpsy/data.json</code></small></span>
+                  <svg class="icon small" aria-hidden="true"><use href="#i-external"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a href="#overview" aria-label="R7 home">
+          <svg class="mark" aria-hidden="true"><use href="#r7"/></svg>
+        </a>
+        <div>
+          <strong>R7 Agentic Trust Mesh v1.1.0</strong>
+          <p>Open Agentic Web MVP Profile 0.3</p>
+        </div>
+      </div>
+      <div class="footer-facts">
+        <p>The coordinator and peer use distinct HTTPS origins on the same hosting IP.</p>
+        <p>Visitor BYOK keys go only to the chosen model router and never to peer origins or MCP servers.</p>
+      </div>
+      <a class="back-top" href="#overview">
+        Back to top
+        <svg class="icon small" aria-hidden="true"><use href="#i-up"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const nav = document.getElementById('main-nav');
+      const menu = document.querySelector('.menu-toggle');
+      const links = Array.from(nav.querySelectorAll('a'));
+      const sections = links.map(link => document.querySelector(link.hash));
+      const header = document.querySelector('.site-header');
+
+      function setMenu(open) {
+        menu.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+        nav.classList.toggle('is-open', open);
+      }
+
+      menu.addEventListener('click', () => {
+        setMenu(menu.getAttribute('aria-expanded') !== 'true');
+      });
+
+      nav.addEventListener('click', event => {
+        if (event.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('click', event => {
+        if (!header.contains(event.target)) setMenu(false);
+      });
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+
+      const desktop = window.matchMedia('(min-width: 801px)');
+      desktop.addEventListener('change', event => {
+        if (event.matches) setMenu(false);
+      });
+
+      let scheduled = false;
+      function syncNavigation() {
+        const threshold = header.offsetHeight + Math.min(180, window.innerHeight * .22);
+        let current = 0;
+        sections.forEach((section, index) => {
+          if (section && section.getBoundingClientRect().top <= threshold) current = index;
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 5) {
+          current = links.length - 1;
+        }
+        links.forEach((link, index) => {
+          if (index === current) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        });
+        scheduled = false;
+      }
+
+      function queueNavigation() {
+        if (scheduled) return;
+        scheduled = true;
+        window.requestAnimationFrame(syncNavigation);
+      }
+
+      window.addEventListener('scroll', queueNavigation, { passive: true });
+      window.addEventListener('resize', queueNavigation, { passive: true });
+      window.addEventListener('load', queueNavigation);
+      syncNavigation();
+
+      const nodes = Array.from(document.querySelectorAll('#mesh-graph [data-node]'));
+      const caption = document.getElementById('mesh-caption');
+
+      function describeNode(node) {
+        nodes.forEach(item => item.setAttribute('aria-pressed', String(item === node)));
+        caption.textContent = node.dataset.description;
+      }
+
+      nodes.forEach(node => {
+        node.addEventListener('click', () => describeNode(node));
+        node.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            describeNode(node);
+          }
+        });
+      });
+    })();
+  </script>
+  <script type="module" src="./site.js"></script>
+<script defer src="/media/r7-feedback.js" data-product="agentic"></script>
+</body>
 </html>
